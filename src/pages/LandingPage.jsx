@@ -437,6 +437,7 @@ export default function LandingPage({ onStart, onContinue, savedName }) {
   const { setTheme } = useTheme()
   const [openFaq, setOpenFaq] = useState(null)
   const [showMobileMenu, setShowMobileMenu] = useState(false)
+  const menuIsPanel = showMobileMenu && window.matchMedia('(min-width: 640px)').matches
   const NAV_LINKS = [['#templates','Templates'],['#how','How it Works'],['#features','Features'],['/blog/','Blog']]
   const NAV_ICONS = { '#templates': LayoutTemplate, '#how': Zap, '#features': Sparkles, '/blog/': BookOpen }
 
@@ -504,8 +505,8 @@ export default function LandingPage({ onStart, onContinue, savedName }) {
           {/* Right */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
             <div className="hidden lg:block"><LanguageSwitcher compact /></div>
-            <button onClick={() => setShowMobileMenu(true)} className="lg:hidden" aria-label="Open menu"
-              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center',
+            <button onClick={() => setShowMobileMenu(true)} className="flex lg:hidden" aria-label="Open menu"
+              style={{ alignItems: 'center', justifyContent: 'center',
                 width: 34, height: 34, borderRadius: 10, background: 'transparent',
                 border: '1.5px solid rgba(255,255,255,0.18)', color: 'rgba(255,255,255,0.75)',
                 cursor: 'pointer' }}>
@@ -530,26 +531,30 @@ export default function LandingPage({ onStart, onContinue, savedName }) {
         </div>
       </header>
 
-      {/* Menu — bottom sheet, everything below laptop width (phones, tablets) */}
+      {/* Menu — phones: bottom sheet. Tablets (iPad): dropdown panel under the ☰ button, top-right.
+          Laptops have no ☰ (every item is in the top bar). Layout lives in classes: an inline display
+          would override lg:hidden, which is how the old sheet showed up mid-screen on laptops. */}
       <AnimatePresence>
         {showMobileMenu && (
           <motion.div
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setShowMobileMenu(false)}
-            className="lg:hidden"
-            style={{ position: 'fixed', inset: 0, zIndex: 150, background: 'rgba(0,0,0,0.75)',
-              display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}
+            className="flex lg:hidden items-end justify-center sm:items-start sm:justify-end sm:pt-[60px] sm:pr-4"
+            style={{ position: 'fixed', inset: 0, zIndex: 150, background: 'rgba(0,0,0,0.75)', }}
           >
             <motion.div
-              initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }}
-              transition={{ type: 'spring', damping: 26, stiffness: 300 }}
+              initial={menuIsPanel ? { opacity: 0, y: -8, scale: 0.98 } : { y: '100%' }}
+              animate={menuIsPanel ? { opacity: 1, y: 0, scale: 1 } : { y: 0 }}
+              exit={menuIsPanel ? { opacity: 0, y: -8, scale: 0.98 } : { y: '100%' }}
+              transition={menuIsPanel ? { duration: 0.16 } : { type: 'spring', damping: 26, stiffness: 300 }}
               onClick={e => e.stopPropagation()}
+              className="sm:!max-w-[360px] sm:!rounded-[20px] sm:!max-h-[calc(100vh-80px)] sm:!pt-5 sm:!pb-5"
               style={{ background: '#0f0f1a', borderTopLeftRadius: 28, borderTopRightRadius: 28,
                 width: '100%', maxWidth: 480, maxHeight: '85vh', overflowY: 'auto', padding: '10px 24px 28px',
-                border: '1px solid rgba(255,255,255,0.08)', borderBottom: 'none' }}
+                border: '1px solid rgba(255,255,255,0.08)' }}
             >
-              <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 18 }}>
+              <div className="flex sm:hidden" style={{ justifyContent: 'center', marginBottom: 18 }}>
                 <div style={{ width: 40, height: 4, borderRadius: 2, background: 'rgba(255,255,255,0.18)' }} />
               </div>
 
