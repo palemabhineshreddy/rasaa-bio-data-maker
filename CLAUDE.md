@@ -30,6 +30,8 @@ aws s3 sync dist s3://theweddinglabs.com --exclude "biodata/assets/*" --delete -
 aws cloudfront create-invalidation --distribution-id E2FOH636TB0D90 --paths "/*"
 # Occasionally (not every deploy) prune hashed assets older than the previous release.
 ```
+**IndexNow (Bing, Yandex…):** after a deploy that adds or renames pages, run `npm run indexnow` (`scripts/indexnow.mjs`) — it sends every URL in the live sitemap. The key file `site/3ea6a4546e04a4848b9f93cad2601ded.txt` must stay deployed at the site root. Google doesn't use IndexNow (it reads the sitemap). First submission 2026-12-05: 52 URLs, HTTP 202.
+
 Note: `curl -I` (HEAD) does not show compression — test with a GET and `Accept-Encoding: br,gzip`. CloudFront compression is already on.
 
 ---
