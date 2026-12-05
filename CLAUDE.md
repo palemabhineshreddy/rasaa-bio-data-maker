@@ -157,6 +157,7 @@ Group labels are translated via `tpl_group1/2/3` keys.
 ---
 
 ## Builder Theme System
+**Palette:** the light theme uses The Wedding Labs colours (maroon `#6b0f1a`, gold `#c9a035`/`#e9d49a`, ivory `#fbf6ee`), the same as the umbrella home page (`site/index.html`) and the classic templates. Keep all three in step.
 
 ### Overview
 `src/contexts/ThemeContext.jsx` controls light/dark mode for the builder and both landing pages.
@@ -170,25 +171,25 @@ All colours are named tokens — **never hardcode colours in components**. If a 
 Key tokens (selected):
 | Token | LIGHT | DARK |
 |-------|-------|------|
-| `pageBg` | `#f8f9fa` | `#060608` |
-| `text` | `#0a0a0a` | `#ffffff` |
-| `accentGold` | `#0a0a0a` (black) | `#F0B820` (gold) |
-| `logoIconBg` | `#0a0a0a` | `linear-gradient(135deg, #C8960C, #F0B820)` |
-| `logoIconColor` | `#ffffff` | `#1a0a00` |
-| `logoIconShadow` | `0 3px 12px rgba(0,0,0,0.18)` | `0 3px 12px rgba(200,150,12,0.4)` |
+| `pageBg` | `#fbf6ee` (ivory) | `#060608` |
+| `text` | `#1d1311` (warm ink) | `#ffffff` |
+| `accentGold` | `#6b0f1a` (maroon) | `#F0B820` (gold) |
+| `logoIconBg` | `linear-gradient(135deg, #6b0f1a, #8a1c2a)` | `linear-gradient(135deg, #C8960C, #F0B820)` |
+| `logoIconColor` | `#e9d49a` (gold) | `#1a0a00` |
+| `logoIconShadow` | `0 3px 12px rgba(107,15,26,0.28)` | `0 3px 12px rgba(200,150,12,0.4)` |
 | `dragHandleColor` | `rgba(0,0,0,0.4)` | `rgba(255,255,255,0.38)` |
 | `dragHandleHover` | `rgba(0,0,0,0.55)` | `rgba(168,85,247,0.7)` |
 | `textFaint` | `#9ca3af` | `rgba(255,255,255,0.35)` |
 
 ### Bandhan logo — "B" letter design
 Logo uses a **"B" letter** (Georgia serif, bold) in a rounded box — not an icon.
-- **Light theme:** black box (`#0a0a0a`) + white B (`#ffffff`)
+- **Light theme:** maroon box (`#6b0f1a → #8a1c2a`) + gold B (`#e9d49a`), matching The Wedding Labs "W"
 - **Dark theme:** gold gradient box (`linear-gradient(135deg, #C8960C, #F0B820)`) + dark B (`#1a0a00`)
 - Rendered in 4 locations: builder header, dark landing nav, dark landing footer, light landing nav, light landing footer.
 - Builder header logo is **clickable** (`<button onClick={onBack}>`) — routes back to the home/landing page.
 
 ### Live preview panel buttons (light theme)
-In the builder live preview panel, **Templates** and **Download** buttons are **black** (`#0a0a0a`) in light theme, not the default step idle colours. This is applied inline via `theme === 'light' ? '#0a0a0a' : T.stepIdleBg` conditionals directly in the JSX (not via tokens, since it's a one-off per-panel override).
+In the builder live preview panel, **Templates** and **Download** buttons are **maroon** (`#6b0f1a`) in light theme, not the default step idle colours. This is applied inline via `theme === 'light' ? '#6b0f1a' : T.stepIdleBg` conditionals directly in the JSX (not via tokens, since it's a one-off per-panel override).
 
 ---
 
@@ -377,7 +378,7 @@ Sections: `'personal'`, `'career'`, `'family'`, `'horoscope'`, `'contact'`, `'cu
 ### Logo — both landing pages
 Nav and footer logos use the **"B" letter** design (same as builder header — see Builder Theme System above).
 - `LandingPage.jsx` (dark): box uses `linear-gradient(135deg, #C8960C, #F0B820)`, B colour `#1a0a00`.
-- `LandingPageLight.jsx` (light): box uses `#0a0a0a`, B colour `#ffffff`.
+- `LandingPageLight.jsx` (light): maroon box `#6b0f1a`, gold B `#e9d49a`. The light landing uses The Wedding Labs palette: maroon `#6b0f1a` fills, warm ink `#1d1311` text, ivory `#fffdf9`/`#fbf6ee` surfaces, `#eadfce` lines.
 - `Heart` import is **still present** in both files — it is used in the features list and pill badge. Only the logo instances were replaced.
 
 ### "How it Works" section (dark landing) — connector line
