@@ -15,9 +15,9 @@ Paths inside the app use `import.meta.env.BASE_URL` — never hardcode `/`. Lang
 
 ### Hosting
 - **theweddinglabs.com:** S3 website bucket `theweddinglabs.com` (ap-south-1, error doc `biodata/index.html`) + CloudFront `E2FOH636TB0D90` (403/404 → `/biodata/index.html` 200; function `theweddinglabs-www` sends www → apex) + Route 53.
-- **bandhan.app (old):** bucket `bandhan.app` + CloudFront `EJU1GGP7C6SYH`. After switch-over its viewer-request function `bandhan-to-theweddinglabs` (`redirect/bandhan-redirect.js`) 301s every path to the same page on the new domain, keeps the query string, still serves `/assets/*` (open tabs), and sends browsers with the `bandhan_draft` cookie to `/migrate.html` (`redirect/migrate.html`), which carries their saved draft across in `#import=` (see `src/utils/draftTransfer.js`). Keep bandhan.app registered (renews May 2027); decide on renewal from its CloudFront request count.
+- **bandhan.app (old):** bucket `bandhan.app` + CloudFront `EJU1GGP7C6SYH`. **Switched over 2026-12-05:** its viewer-request function `bandhan-to-theweddinglabs` (`redirect/bandhan-redirect.js`) 301s every path to the same page on the new domain, keeps the query string, still serves `/assets/*` (open tabs), and sends browsers with the `bandhan_draft` cookie to `/migrate.html` (`redirect/migrate.html`), which carries their saved draft across in `#import=` (see `src/utils/draftTransfer.js`). Keep bandhan.app registered (renews May 2027); decide on renewal from its CloudFront request count.
 
-**`main` is built for theweddinglabs.com/biodata/** (merged 2026-12-05, before switch-over). Never deploy `main` to the bandhan.app bucket: until the redirect is on, bandhan.app keeps serving tag `bandhan-app-final`; any urgent bandhan.app fix branches from that tag.
+**`main` is built for theweddinglabs.com/biodata/.** Never deploy the app to the bandhan.app bucket: it only redirects now (tag `bandhan-app-final` = its last app version; its `/assets/` stay for tabs opened before the move). **Rollback** (only if theweddinglabs.com breaks): remove the function association from `EJU1GGP7C6SYH`'s default behavior, and bandhan.app serves its old app again. The real `robots.txt` (Allow all + sitemap) is live on theweddinglabs.com; deploys no longer need `--exclude "robots.txt"`.
 
 Deploy commands (theweddinglabs.com):
 ```bash
