@@ -1257,7 +1257,7 @@ function TryAnotherDesign({ formData, updateForm, onPicked, onOpenAll }) {
 }
 
 /* ── Eye-button preview sheet: switch design without leaving the preview ── */
-function TemplateStrip({ formData, previewData, updateForm, onOpenAll }) {
+function TemplateStrip({ formData, updateForm, onOpenAll }) {
   const { t } = useLanguage()
   const T = useBuilderTheme()
   const current = formData.template || 'lotus'
@@ -1284,12 +1284,13 @@ function TemplateStrip({ formData, previewData, updateForm, onOpenAll }) {
           return (
             <button key={st.id} type="button" data-current={on} aria-pressed={on}
               onClick={() => { if (!on) { track.templateSelected(st.id, st.name); updateForm({ template: st.id }) } }}
-              style={{ flexShrink: 0, width: 66, padding: 0, background: 'none', border: 'none', cursor: 'pointer', textAlign: 'center' }}>
-              <div style={{ position: 'relative', width: 66, height: 86, borderRadius: 9, overflow: 'hidden',
+              style={{ flexShrink: 0, width: 76, padding: 0, background: 'none', border: 'none', cursor: 'pointer', textAlign: 'center' }}>
+              <div style={{ position: 'relative', width: 76, height: 106, borderRadius: 9, overflow: 'hidden',
                 border: `2px solid ${on ? T.selectBorder : T.border}`, boxShadow: on ? `0 0 0 3px ${T.selectGlow}` : 'none',
                 background: T.photoBg }}>
-                <LazyMount minHeight={82} rootMargin="100px">
-                  <TemplateMiniPreview formData={{ ...previewData, template: st.id }} containerW={62} visibleH={82} />
+                {/* Full sample biodata (photo, every section) shows each design's character; the user's own sparse draft only showed a colour */}
+                <LazyMount minHeight={102} rootMargin="100px">
+                  <LivePreview containerW={72} visibleH={102} shadow={false} template={st.id} />
                 </LazyMount>
                 {on && (
                   <span style={{ position: 'absolute', top: 4, right: 4, width: 16, height: 16, borderRadius: '50%',
@@ -2046,7 +2047,7 @@ export default function BuilderPage({ formData, updateForm, onBack, onLeaveEarly
                 </button>
               </div>
               <div style={{ marginBottom: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
-                <TemplateStrip formData={formData} previewData={previewFormData} updateForm={updateForm}
+                <TemplateStrip formData={formData} updateForm={updateForm}
                   onOpenAll={() => setShowDesignModal(true)} />
                 <TextStylePanel formData={formData} updateForm={updateForm} exportRef={downloadRef} />
               </div>
