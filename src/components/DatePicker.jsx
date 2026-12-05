@@ -14,7 +14,7 @@ const parse = v => {
   return m ? { y: +m[1], m: +m[2] - 1, d: +m[3] } : null
 }
 
-export default function DatePicker({ name, value, onChange, placeholder = 'Select date', ariaLabel }) {
+export default function DatePicker({ name, value, onChange, placeholder = 'Select date', yearLabel = 'Year of birth', clearLabel = 'Clear', ariaLabel }) {
   const T = useBuilderTheme()
   const { theme } = useTheme()
   const { lang } = useLanguage()
@@ -126,7 +126,7 @@ export default function DatePicker({ name, value, onChange, placeholder = 'Selec
   if (view === 'year') {
     body = (
       <>
-        <div style={{ padding: '4px 8px 8px', fontSize: 13, fontWeight: 600, color: M.textMuted }}>Year of birth</div>
+        <div style={{ padding: '4px 8px 8px', fontSize: 13, fontWeight: 600, color: M.textMuted }}>{yearLabel}</div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 4,
           overflowY: 'auto', maxHeight: sheet ? '50vh' : 280, padding: '0 2px', overscrollBehavior: 'contain' }}>
           {years.map(y => {
@@ -204,7 +204,7 @@ export default function DatePicker({ name, value, onChange, placeholder = 'Selec
   const footer = value && (
     <div style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: 8 }}>
       <button type="button" onClick={() => { onChange(''); close() }}
-        style={{ ...headBtn, fontSize: 13, padding: '6px 10px', color: M.textMuted }}>Clear</button>
+        style={{ ...headBtn, fontSize: 13, padding: '6px 10px', color: M.textMuted }}>{clearLabel}</button>
     </div>
   )
 

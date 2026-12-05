@@ -42,7 +42,9 @@ function focusNextField(e) {
   else e.currentTarget.blur()
 }
 
-const Field = ({ label, name, formData, updateForm, type = 'text', placeholder, options }) => (
+const Field = ({ label, name, formData, updateForm, type = 'text', placeholder, options }) => {
+  const { t } = useLanguage()
+  return (
   <div>
     <label className="form-label">{label}</label>
     {options ? (
@@ -50,12 +52,16 @@ const Field = ({ label, name, formData, updateForm, type = 'text', placeholder, 
         name={name}
         ariaLabel={label}
         value={formData[name]}
-        options={options.map(o => ({ value: o, label: o === '' ? 'Not specified' : o }))}
+        placeholder={t('pick_select')}
+        options={options.map(o => ({ value: o, label: o === '' ? t('pick_none') : o }))}
         onChange={v => updateForm({ [name]: v })}
       />
     ) : type === 'date' ? (
       <DatePicker
         name={name}
+        placeholder={t('pick_date')}
+        yearLabel={t('pick_year')}
+        clearLabel={t('pick_clear')}
         ariaLabel={label}
         value={formData[name]}
         onChange={v => updateForm({ [name]: v })}
@@ -74,7 +80,8 @@ const Field = ({ label, name, formData, updateForm, type = 'text', placeholder, 
       />
     )}
   </div>
-)
+  )
+}
 
 const createId = () => (
   crypto?.randomUUID?.() || `custom-${Date.now()}-${Math.random().toString(36).slice(2)}`
@@ -393,10 +400,15 @@ function Step1({ formData, updateForm }) {
 
   return (
     <div className="space-y-5">
-      <StepHeading title={t('b_s1_title')} sub={t('b_s1_sub')} />
-
-      <p style={{ fontSize: 13, color: T.textMuted, margin: '-4px 0 0', paddingLeft: 13 }}>{t('only_name')}</p>
-      <p style={{ fontSize: 12, color: T.textFaint, margin: '0 0 2px', paddingLeft: 13 }}>{t('privacy_note')}</p>
+      {/* Two short lines, not three: the generic b_s1_sub only repeated the heading */}
+      <div style={{ marginBottom: 2 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 5 }}>
+          <div style={{ width: 3, height: 22, borderRadius: 2, background: T.accentBar, flexShrink: 0 }} />
+          <h2 style={{ fontFamily: 'Georgia, serif', fontSize: 'clamp(18px, 3vw, 22px)', fontWeight: 700, color: T.text, margin: 0 }}>{t('b_s1_title')}</h2>
+        </div>
+        <p style={{ fontSize: 13.5, color: T.textMuted, margin: 0, paddingLeft: 13 }}>{t('only_name')}</p>
+        <p style={{ fontSize: 12, color: T.textFaint, margin: '3px 0 0', paddingLeft: 13 }}>{t('privacy_note')}</p>
+      </div>
       <div style={{ paddingLeft: 13 }}>
         <button type="button" onClick={() => { track.sampleViewed(formData.template || 'lotus'); setShowSample(true) }}
           style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 600, padding: '7px 12px', borderRadius: 999, cursor: 'pointer',
