@@ -5,6 +5,7 @@ import { track } from './utils/analytics'
 import SeoContent from './components/SeoContent'
 import ExitSurvey, { exitSurveyAvailable } from './components/ExitSurvey'
 import { DEFAULT_FIELD_ORDER } from './utils/fieldGroups'
+import { markDraftCookie } from './utils/draftTransfer'
 
 // Only one landing page and (until Create is clicked) no builder is needed for first paint
 const LandingPage = lazy(() => import('./pages/LandingPage'))
@@ -81,6 +82,7 @@ function AppInner() {
       const { photo, photoOriginal, ...rest } = next
       localStorage.setItem(LS_KEY, JSON.stringify(rest))
     } catch {}
+    markDraftCookie()
     return next
   })
 
@@ -111,6 +113,7 @@ function AppInner() {
     track.builderStarted(styleId)
     setFormData({ ...EMPTY_FORM, template: styleId })
     try { localStorage.removeItem(LS_KEY) } catch {}
+    markDraftCookie()
     goToBuilder()
   }
 
