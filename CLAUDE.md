@@ -81,6 +81,7 @@ Builder steps (0-indexed, `STEP_KEYS` array drives labels via i18n):
 | `src/contexts/LanguageContext.jsx` | Language state, auto-detect, `createT()` helper |
 | `src/components/LanguageSwitcher.jsx` | Globe icon dropdown in nav (landing + builder) |
 | `src/components/SortableFieldRow.jsx` | Drag-and-drop row wrapper with themed drag handle |
+| `src/components/Select.jsx` | Themed dropdown used for every builder select (popover on desktop, bottom sheet on phones). Don't use native `<select>`: iOS/Android show their own picker that ignores the theme |
 | `src/utils/pdfExport.js` | PDF export — html2canvas snapshot |
 | `src/index.css` | Global Tailwind base + custom classes |
 | `src/utils/analytics.js` | GA4 event wrappers (`track.*`) |
