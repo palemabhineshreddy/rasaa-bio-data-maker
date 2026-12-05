@@ -1,21 +1,32 @@
-# Bandhan — CLAUDE.md
+# Bandhan (The Wedding Labs) — CLAUDE.md
 
 ## Project Overview
 Fully client-side React + Vite + Tailwind app for creating Indian marriage biodatas.
-**Brand:** Bandhan · **Domain:** bandhan.app · **Repo:** github.com/palemabhineshreddy/rasaa-bio-data-maker
+**Brand:** Bandhan, the biodata product of **The Wedding Labs** · **Domain:** theweddinglabs.com (app at `/biodata/`; formerly bandhan.app) · **Repo:** github.com/palemabhineshreddy/rasaa-bio-data-maker
 No backend, no auth, no database — all state lives in browser memory during the session.
-**Deployed:** AWS S3 (`bandhan.app` bucket) + CloudFront CDN (`EJU1GGP7C6SYH`) + Route 53 DNS (ap-south-1)
 
-Deploy commands:
+### Site layout (`npm run build` → `dist/`)
+| Path | What | Source |
+|------|------|--------|
+| `/` | Umbrella home: Biodata (live), Invites + Matchmaking (waitlist via Formspree) | `site/` (static HTML) |
+| `/biodata/` | The React app (Vite `base: '/biodata/'`, `outDir: dist/biodata`) + 35 SEO pages `/biodata/<slug>/` | `src/`, `index.html`, `scripts/generate-seo-pages.mjs` |
+| `/blog/`, `/sitemap.xml`, `/robots.txt`, `/llms.txt` | Domain-wide files, moved up from `dist/biodata/` | `public/`, `scripts/postbuild-site.mjs` |
+Paths inside the app use `import.meta.env.BASE_URL` — never hardcode `/`. Language slugs are `/biodata/<lang>-biodata-maker` (served by the CloudFront 404 → `/biodata/index.html` fallback).
+
+### Hosting
+- **theweddinglabs.com:** S3 website bucket `theweddinglabs.com` (ap-south-1, error doc `biodata/index.html`) + CloudFront `E2FOH636TB0D90` (403/404 → `/biodata/index.html` 200; function `theweddinglabs-www` sends www → apex) + Route 53.
+- **bandhan.app (old):** bucket `bandhan.app` + CloudFront `EJU1GGP7C6SYH`. After switch-over its viewer-request function `bandhan-to-theweddinglabs` (`redirect/bandhan-redirect.js`) 301s every path to the same page on the new domain, keeps the query string, still serves `/assets/*` (open tabs), and sends browsers with the `bandhan_draft` cookie to `/migrate.html` (`redirect/migrate.html`), which carries their saved draft across in `#import=` (see `src/utils/draftTransfer.js`). Keep bandhan.app registered (renews May 2027); decide on renewal from its CloudFront request count.
+
+Deploy commands (theweddinglabs.com):
 ```bash
-npm run build   # also runs scripts/generate-seo-pages.mjs → dist/<slug>/index.html + sitemap entries
-# Hashed assets: 1-year immutable cache. Use `cp --recursive` (not sync) so metadata is rewritten on unchanged files
-aws s3 cp dist/assets s3://bandhan.app/assets --recursive --cache-control "public, max-age=31536000, immutable"
-# Everything else (HTML, sitemap, etc.): always revalidate. --exclude also protects assets/ from --delete
-aws s3 sync dist s3://bandhan.app --exclude "assets/*" --delete --cache-control "public, max-age=0, must-revalidate"
-# Remove stale hashed assets
-aws s3 sync dist/assets s3://bandhan.app/assets --delete --cache-control "public, max-age=31536000, immutable"
-aws cloudfront create-invalidation --distribution-id EJU1GGP7C6SYH --paths "/*"
+npm run build   # vite build → generate-seo-pages → postbuild-site
+# Hashed assets: 1-year immutable cache. `cp --recursive` (not sync) so metadata is rewritten on unchanged files.
+# Old hashed files are NOT deleted on deploy, so a tab opened before the deploy can still lazy-load html2canvas/jsPDF.
+aws s3 cp dist/biodata/assets s3://theweddinglabs.com/biodata/assets --recursive --cache-control "public, max-age=31536000, immutable"
+# Everything else: always revalidate. --exclude also protects assets from --delete
+aws s3 sync dist s3://theweddinglabs.com --exclude "biodata/assets/*" --delete --cache-control "public, max-age=0, must-revalidate"
+aws cloudfront create-invalidation --distribution-id E2FOH636TB0D90 --paths "/*"
+# Occasionally (not every deploy) prune hashed assets older than the previous release.
 ```
 Note: `curl -I` (HEAD) does not show compression — test with a GET and `Accept-Encoding: br,gzip`. CloudFront compression is already on.
 
@@ -498,16 +509,15 @@ Allows all major crawlers including: GPTBot, ChatGPT-User, Google-Extended, Perp
 - `lastmod`: 2026-05-21
 - Submitted to Google Search Console; all 9 URLs manually requested for indexing
 
-### CSP (`public/_headers`)
-`connect-src` includes: Google Analytics, Clarity, Formspree (`https://formspree.io`).
-Note: `_headers` is Netlify-specific syntax — on AWS CloudFront, response headers must be configured via CloudFront Response Headers Policies.
+### Security headers
+The old Netlify `public/_headers` / `_redirects` files were removed (they did nothing on AWS). Response headers such as CSP belong in a CloudFront Response Headers Policy on `E2FOH636TB0D90`; none is attached yet.
 
 ---
 
 ## SEO Landing Pages (`src/seo/pages.js`)
 35 search pages (27 English topic/religion/community/design + 8 native-script regional-language) at `bandhan.app/<slug>/`.
 - Content lives in `src/seo/pages.js` (`PAGES`, `REGIONAL_PAGES`, `ALL_PAGES`). Add a page = add an entry; no other file needs changing.
-- `scripts/generate-seo-pages.mjs` (runs after `vite build`) writes `dist/<slug>/index.html` with unique title/meta/canonical, FAQ + Breadcrumb JSON-LD, crawlable HTML, `window.__SEO_PAGE__`, and appends all URLs to `dist/sitemap.xml`. It throws if `index.html` patterns it replaces no longer match.
+- `scripts/generate-seo-pages.mjs` (runs after `vite build`) writes `dist/biodata/<slug>/index.html` with unique title/meta/canonical, FAQ + Breadcrumb JSON-LD, crawlable HTML, `window.__SEO_PAGE__`, and appends all URLs to the sitemap (moved to `dist/sitemap.xml` by `postbuild-site.mjs`). It throws if `index.html` patterns it replaces no longer match.
 - `LanguageContext.jsx` uses `__SEO_PAGE__.lang` and does NOT rewrite the URL/title on SEO pages.
 - `__SEO_PAGE__` also carries `h1` + `intro`: both landing pages swap the hero headline/tagline for the page topic and show a "See what to include ↓" link (`seo_guide_link`) that scrolls to `#guide` (the SeoContent article). Without this, every SEO page opened with the generic homepage hero and looked like a reload of the homepage. `App.jsx startBuilder` defaults the template to `__SEO_PAGE__.template`.
 - `src/components/SeoContent.jsx`: default export renders the SEO page article (`#guide`); named export `FormatLinks` is a small muted "All biodata formats ▾" `<details>` in both landing footers, grouped by `LINK_GROUPS` (`pages.js`). Keep these homepage links (they tell Google the pages matter). They must stay reachable by visitors — collapsed is fine, fully hidden links break Google's hidden-links policy. The generator also writes the grouped links into the raw HTML of every SEO page and the homepage crawler section.
@@ -519,6 +529,8 @@ Note: `_headers` is Netlify-specific syntax — on AWS CloudFront, response head
 `cd analytics && GA4_PROPERTY_ID=536859155 npm run report` → `analytics/out/report.html` (funnel, step drop-off, audience). Auth: gcloud ADC impersonating `ga4-reader@bandhan-analytics.iam.gserviceaccount.com` (org policy blocks service-account keys; set up with `gcloud auth application-default login --impersonate-service-account=...`). Custom dimensions to register in GA4: `reason`, `ui_language` (not `language` — GA4 reserves it for browser language and drops the custom param), `step_number`, `step_name`, `template`, `field`, `last_step`, `to_language`, `error_message`.
 
 ## Analytics Events (`src/utils/analytics.js`)
+The umbrella home also sends `home_cta` and `waitlist_joined` (`product`).
+
 | Event | When fired |
 |-------|-----------|
 | `landingViewed` | Landing shown, once per session |
@@ -545,7 +557,7 @@ Note: `_headers` is Netlify-specific syntax — on AWS CloudFront, response head
 
 **Microsoft Clarity tags** (filter recordings in Clarity): events `builder_started`, `builder_exit_step_N`, `exit_reason_<reason>`; custom tags `exit_step`, `exit_reason`.
 
-**Analytics load only on bandhan.app** (`window.__measure` in `index.html`). On localhost/previews `gtag()` still pushes to `window.dataLayer` (tests read events there) but GA and Clarity are never loaded, so test runs don't pollute data.
+**Analytics load only on bandhan.app / theweddinglabs.com** (`window.__measure` in `index.html`). On localhost/previews `gtag()` still pushes to `window.dataLayer` (tests read events there) but GA and Clarity are never loaded, so test runs don't pollute data.
 
 ---
 

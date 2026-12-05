@@ -1,4 +1,4 @@
-// Search-landing pages. Each entry becomes https://bandhan.app/<slug>/ at build time
+// Search-landing pages. Each entry becomes https://theweddinglabs.com/biodata/<slug>/ at build time
 // (scripts/generate-seo-pages.mjs) with its own <title>, meta, canonical, JSON-LD and
 // static HTML, and is rendered by src/components/SeoContent.jsx once the app loads.
 //
@@ -88,7 +88,7 @@ export const PAGES = [
     h1: 'Biodata Sample for Marriage',
     intro: 'The easiest way to understand a good biodata is to see one. Bandhan\'s design gallery shows real sample biodatas across 19 designs, from traditional gold-and-maroon to modern minimal. Pick one, replace the sample with your details and download.',
     tips: ['Look at two or three designs before you choose. Layout matters less than clear information.', 'Match the design to your family\'s taste, whether traditional or modern.'],
-    faq: [['Where can I see a sample marriage biodata?', 'Open the template gallery on bandhan.app. Every design is shown with a filled-in sample.'], ['Can I edit a sample?', 'Yes. Choose a design and enter your own details.']],
+    faq: [['Where can I see a sample marriage biodata?', 'Open the template gallery on Bandhan (theweddinglabs.com/biodata). Every design is shown with a filled-in sample.'], ['Can I edit a sample?', 'Yes. Choose a design and enter your own details.']],
     related: ['biodata-format-for-marriage', 'simple-biodata-format-for-marriage', 'royal-wedding-biodata-template'],
   }),
   en({

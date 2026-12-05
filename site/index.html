@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Wedding Labs: Free Tools for Indian Weddings</title>
+  <meta name="description" content="The Wedding Labs makes free, private tools for Indian weddings. Create a marriage biodata PDF with Bandhan today. Digital invites and matchmaking are coming soon." />
+  <link rel="canonical" href="https://theweddinglabs.com/" />
+  <link rel="icon" type="image/svg+xml" href="/twl-icon.svg" />
+  <meta name="theme-color" content="#f8f9fa" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Wedding Labs" />
+  <meta property="og:title" content="The Wedding Labs: Free Tools for Indian Weddings" />
+  <meta property="og:description" content="Create a marriage biodata PDF free with Bandhan. Digital invites and matchmaking coming soon." />
+  <meta property="og:url" content="https://theweddinglabs.com/" />
+  <meta property="og:image" content="https://theweddinglabs.com/biodata/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.__measure = /(^|\.)theweddinglabs\.com$/.test(location.hostname);
+    if (window.__measure) {
+      var ga = document.createElement('script'); ga.async = true;
+      ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-9DPTT7QLT6';
+      document.head.appendChild(ga);
+      gtag('js', new Date());
+      gtag('config', 'G-9DPTT7QLT6');
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://theweddinglabs.com/#org",
+        "name": "The Wedding Labs",
+        "url": "https://theweddinglabs.com/",
+        "logo": "https://theweddinglabs.com/twl-icon.svg",
+        "description": "Free, private tools for Indian weddings: marriage biodata maker (Bandhan), digital invites and matchmaking.",
+        "email": "hello@bandhan.app",
+        "areaServed": "IN"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://theweddinglabs.com/#website",
+        "url": "https://theweddinglabs.com/",
+        "name": "The Wedding Labs",
+        "alternateName": "Bandhan",
+        "publisher": { "@id": "https://theweddinglabs.com/#org" }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root { --bg: #f8f9fa; --card: #ffffff; --text: #0a0a0a; --muted: #6b7280; --line: #e5e7eb; --ok: #16a34a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; line-height: 1.55; }
+    a { color: inherit; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; gap: 12px; flex-wrap: wrap; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-box { width: 34px; height: 34px; border-radius: 9px; background: #0a0a0a; color: #fff; display: grid; place-items: center; font: 700 17px Georgia, serif; }
+    .logo-name { font: 700 19px 'Playfair Display', Georgia, serif; }
+    .nav-links { display: flex; gap: 18px; font-size: 14px; color: var(--muted); }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+    header.hero { padding: 56px 0 40px; text-align: center; }
+    h1 { font: 700 clamp(32px, 6vw, 56px)/1.15 'Playfair Display', Georgia, serif; margin: 0 auto 16px; max-width: 760px; letter-spacing: -0.01em; }
+    .tagline { font-size: clamp(16px, 2.2vw, 19px); color: var(--muted); max-width: 620px; margin: 0 auto 28px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; background: #0a0a0a; color: #fff; text-decoration: none; font-weight: 600; padding: 14px 26px; border-radius: 999px; font-size: 16px; border: 0; cursor: pointer; }
+    .btn:hover { background: #262626; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; padding: 24px 0 64px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 10px; }
+    .card.live { border-color: #0a0a0a; box-shadow: 0 10px 30px rgba(0,0,0,0.06); }
+    .badge { align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+    .badge.on { color: var(--ok); border-color: rgba(22,163,74,0.3); background: rgba(22,163,74,0.06); }
+    .card h2 { font: 700 24px 'Playfair Display', Georgia, serif; margin: 4px 0 0; }
+    .card p { margin: 0; color: var(--muted); font-size: 15px; }
+    .card ul { margin: 4px 0 8px; padding-left: 18px; color: var(--muted); font-size: 14px; }
+    .card .btn { align-self: flex-start; margin-top: auto; }
+    form.wait { display: flex; gap: 8px; margin-top: auto; flex-wrap: wrap; }
+    form.wait input { flex: 1 1 160px; min-width: 0; padding: 12px 14px; border-radius: 999px; border: 1px solid var(--line); font: inherit; font-size: 15px; background: #fff; color: var(--text); }
+    form.wait button { padding: 12px 18px; font-size: 14px; }
+    .done { color: var(--ok); font-weight: 600; font-size: 14px; margin-top: auto; }
+    .why { border-top: 1px solid var(--line); padding: 48px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+    .why h3 { margin: 0 0 6px; font-size: 16px; }
+    .why p { margin: 0; color: var(--muted); font-size: 14px; }
+    .moved { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; font-size: 14px; color: var(--muted); margin-bottom: 40px; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="/" aria-label="The Wedding Labs home">
+        <span class="logo-box">W</span><span class="logo-name">The Wedding Labs</span>
+      </a>
+      <div class="nav-links">
+        <a href="/biodata/">Biodata</a>
+        <a href="/blog/">Guides</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <h1>Free tools for every step of an Indian wedding</h1>
+      <p class="tagline">Start with a beautiful marriage biodata in five minutes. No sign-up, no payment, and your details never leave your phone.</p>
+      <a class="btn" href="/biodata/" data-cta="hero">Create your biodata free →</a>
+    </header>
+
+    <main>
+      <section class="cards" aria-label="Our tools">
+        <article class="card live" id="biodata">
+          <span class="badge on">Live</span>
+          <h2>Bandhan Biodata</h2>
+          <p>Create a marriage biodata and download it as a PDF.</p>
+          <ul>
+            <li>19 designs for every religion and community</li>
+            <li>9 Indian languages</li>
+            <li>Free PDF, no watermark</li>
+          </ul>
+          <a class="btn" href="/biodata/" data-cta="card">Create biodata →</a>
+        </article>
+
+        <article class="card" id="invites">
+          <span class="badge">Coming soon</span>
+          <h2>Digital Invites</h2>
+          <p>Wedding invitations to share on WhatsApp, in your language and style.</p>
+          <form class="wait" data-product="invites">
+            <input type="email" name="email" required placeholder="Your email" aria-label="Email for invites waitlist" />
+            <button class="btn" type="submit">Notify me</button>
+          </form>
+        </article>
+
+        <article class="card" id="matchmaking">
+          <span class="badge">Coming soon</span>
+          <h2>Matchmaking</h2>
+          <p>Share your biodata with families looking for a match, privately and on your terms.</p>
+          <form class="wait" data-product="matchmaking">
+            <input type="email" name="email" required placeholder="Your email" aria-label="Email for matchmaking waitlist" />
+            <button class="btn" type="submit">Notify me</button>
+          </form>
+        </article>
+      </section>
+
+      <section class="why" aria-label="Why The Wedding Labs">
+        <div><h3>Private by design</h3><p>Your biodata is made in your browser. We never see or store your details.</p></div>
+        <div><h3>Free to use</h3><p>No sign-up, no subscription and no watermark on your PDF.</p></div>
+        <div><h3>Made for Indian families</h3><p>Hindu, Muslim, Sikh, Christian, Jain and Buddhist formats, in 9 languages.</p></div>
+      </section>
+
+      <p class="moved">Looking for <strong>bandhan.app</strong>? Bandhan is now part of The Wedding Labs. It is the same free biodata maker, at <a href="/biodata/">theweddinglabs.com/biodata</a>.</p>
+    </main>
+
+    <footer>
+      <span>© 2026 The Wedding Labs</span>
+      <span><a href="/biodata/">Biodata maker</a> · <a href="/blog/">Guides</a> · <a href="mailto:hello@bandhan.app">Contact</a></span>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('[data-cta]').forEach(function (a) {
+      a.addEventListener('click', function () { gtag('event', 'home_cta', { cta: a.dataset.cta }); });
+    });
+    document.querySelectorAll('form.wait').forEach(function (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var product = form.dataset.product;
+        var email = form.email.value.trim();
+        var btn = form.querySelector('button');
+        btn.disabled = true;
+        fetch('https://formspree.io/f/xwvyrbpw', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ email: email, product: product, _subject: 'Waitlist: ' + product })
+        }).then(function (r) {
+          if (!r.ok) throw new Error('failed');
+          var ok = document.createElement('p');
+          ok.className = 'done';
+          ok.textContent = "You're on the list. We'll email you when it's ready.";
+          form.replaceWith(ok);
+          gtag('event', 'waitlist_joined', { product: product });
+        }).catch(function () {
+          btn.disabled = false;
+          btn.textContent = 'Try again';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

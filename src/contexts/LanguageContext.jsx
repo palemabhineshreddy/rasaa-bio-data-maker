@@ -2,6 +2,9 @@ import { createContext, useContext, useState } from 'react'
 import { setAnalyticsLang, track } from '../utils/analytics'
 import { translations, createT, LANGUAGES } from '../i18n/translations'
 
+// App root path, e.g. '/biodata/' (Vite base)
+const BASE = import.meta.env.BASE_URL
+
 const LanguageContext = createContext(null)
 
 /* ── URL slug ↔ language code map ── */
@@ -46,7 +49,7 @@ function detectLang() {
 
   /* 1. URL path — highest priority (direct link or bookmark) */
   try {
-    const slug = window.location.pathname.replace(/^\//, '').replace(/\/$/, '')
+    const slug = window.location.pathname.slice(BASE.length - 1).replace(/^\//, '').replace(/\/$/, '')
     if (slug && SLUG_TO_LANG[slug] && translations[SLUG_TO_LANG[slug]]) {
       return SLUG_TO_LANG[slug]
     }
@@ -70,7 +73,7 @@ function detectLang() {
 function applyLangToURL(code) {
   try {
     const slug = LANG_SLUGS[code] ?? ''
-    const path = slug ? `/${slug}` : '/'
+    const path = slug ? `${BASE}${slug}` : BASE
     if (window.location.pathname !== path) {
       history.replaceState(history.state, '', path)
     }

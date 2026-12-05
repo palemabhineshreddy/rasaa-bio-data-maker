@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bandhan has moved</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; font: 16px system-ui, sans-serif; color: #0a0a0a; background: #f8f9fa; padding: 16px; box-sizing: border-box; text-align: center; }
+  a { color: #0a0a0a; font-weight: 600; }
+</style>
+</head>
+<body>
+<!-- Served by bandhan.app's edge function only to browsers that hold a saved draft.
+     Reads the draft from bandhan.app's storage and opens the same page on the new domain with the
+     draft in the URL fragment (#import=…), which is never sent to a server. -->
+<p>Bandhan has moved to The Wedding Labs. Taking you there with your saved biodata…<br><br>
+<a id="go" href="https://theweddinglabs.com/biodata/">Continue</a></p>
+<script>
+(function () {
+  var NEW = 'https://theweddinglabs.com';
+  var p = location.pathname;
+  var path = p.indexOf('/blog') === 0 ? p : '/biodata' + p;
+  var target = NEW + path + location.search;
+  var hash = '';
+  try {
+    var d = localStorage.getItem('bandhan_biodata_v1');
+    var l = localStorage.getItem('bandhan_lang');
+    if (d) {
+      var json = JSON.stringify({ d: JSON.parse(d), l: l || undefined });
+      var bin = '';
+      new TextEncoder().encode(json).forEach(function (b) { bin += String.fromCharCode(b); });
+      hash = '#import=' + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+  } catch (e) {}
+  // Handed over once; later visits get the plain redirect
+  document.cookie = 'bandhan_draft=; Max-Age=0; Path=/; Secure; SameSite=Lax';
+  document.getElementById('go').href = target + hash;
+  location.replace(target + hash);
+})();
+</script>
+</body>
+</html>

@@ -1213,7 +1213,7 @@ function FeedbackModal({ template, onClose }) {
 
 /* ── Preview + Download ── */
 const WA_FALLBACK_TEXT = encodeURIComponent(
-  'I just created my marriage biodata on Bandhan. It is free, needs no sign-up and takes 5 minutes! Try it: https://bandhan.app'
+  'I just created my marriage biodata on Bandhan. It is free, needs no sign-up and takes 5 minutes! Try it: https://theweddinglabs.com/biodata/'
 )
 
 /* ── Preview: the user's own biodata in a few other designs; tap to switch ── */
@@ -1361,7 +1361,7 @@ function PreviewStep({ formData, updateForm, onOpenTemplates, onBack, onEditStep
           await navigator.share({
             files: [file],
             title: `${formData.fullName || 'My'} Biodata`,
-            text: 'Here is my marriage biodata, created on Bandhan (bandhan.app)',
+            text: 'Here is my marriage biodata, created on Bandhan (theweddinglabs.com/biodata)',
           })
           track.whatsappShared('native')
           setSharing(false)

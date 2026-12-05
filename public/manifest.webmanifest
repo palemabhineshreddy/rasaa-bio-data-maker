@@ -2,7 +2,8 @@
   "name": "Bandhan: Free Marriage Biodata Maker",
   "short_name": "Bandhan",
   "description": "Create a beautiful Indian marriage biodata PDF in minutes. Free, private, no sign-up. 19 designs for Hindu, Muslim, Sikh, Christian, Jain, and Buddhist families.",
-  "start_url": "/",
+  "start_url": "/biodata/",
+  "scope": "/biodata/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0a0a12",
@@ -11,13 +12,13 @@
   "lang": "en-IN",
   "icons": [
     {
-      "src": "/bandhan-icon.svg",
+      "src": "/biodata/bandhan-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "/bandhan-icon.svg",
+      "src": "/biodata/bandhan-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "maskable"

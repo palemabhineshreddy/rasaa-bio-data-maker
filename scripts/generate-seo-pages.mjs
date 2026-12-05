@@ -1,10 +1,11 @@
-// Post-build: writes dist/<slug>/index.html for every SEO page and appends them to dist/sitemap.xml.
+// Post-build: writes dist/biodata/<slug>/index.html for every SEO page and appends them to the sitemap.
 // Each page is the built SPA shell with its own <title>, meta, canonical, JSON-LD and crawlable HTML.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { ALL_PAGES, LINK_GROUPS } from '../src/seo/pages.js'
 
-const SITE = 'https://bandhan.app'
-const DIST = new URL('../dist/', import.meta.url)
+const SITE = 'https://theweddinglabs.com/biodata'
+const DIST = new URL('../dist/biodata/', import.meta.url)
+const BASE = '/biodata/'
 const shell = readFileSync(new URL('index.html', DIST), 'utf8')
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -19,7 +20,7 @@ function sub(html, re, replacement, label) {
 // Same grouped links as the app's footer, in the raw HTML so crawlers that skip JavaScript follow them
 function linksHtml(exclude) {
   return `<details><summary>Browse all biodata formats</summary>${LINK_GROUPS.map((g) =>
-    `<h3>${esc(g.title)}</h3><ul>${g.pages.filter((p) => p.slug !== exclude).map((p) => `<li><a href="/${p.slug}/">${esc(p.h1)}</a></li>`).join('')}</ul>`).join('')}</details>`
+    `<h3>${esc(g.title)}</h3><ul>${g.pages.filter((p) => p.slug !== exclude).map((p) => `<li><a href="${BASE}${p.slug}/">${esc(p.h1)}</a></li>`).join('')}</ul>`).join('')}</details>`
 }
 
 function staticBody(p) {
@@ -29,7 +30,7 @@ function staticBody(p) {
 ${p.fields?.length ? `<h2>What to include</h2><ul>${p.fields.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
 ${p.tips?.length ? `<h2>Tips</h2><ul>${p.tips.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
 ${p.faq?.length ? `<h2>FAQ</h2>${p.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}` : ''}
-<p><a href="/">Create your biodata free on Bandhan</a></p>
+<p><a href="${BASE}">Create your biodata free on Bandhan</a></p>
 ${linksHtml(p.slug)}
 </main>`
 }
@@ -39,8 +40,9 @@ function jsonLd(p, url) {
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Bandhan', item: `${SITE}/` },
-        { '@type': 'ListItem', position: 2, name: p.h1, item: url },
+        { '@type': 'ListItem', position: 1, name: 'The Wedding Labs', item: 'https://theweddinglabs.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Bandhan', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 3, name: p.h1, item: url },
       ],
     },
   ]

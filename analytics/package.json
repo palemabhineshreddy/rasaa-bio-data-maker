@@ -2,6 +2,6 @@
   "name": "bandhan-analytics",
   "private": true,
   "type": "module",
-  "scripts": { "report": "node report.mjs" },
+  "scripts": { "report": "node report.mjs", "kpi": "node kpi.mjs" },
   "dependencies": { "@google-analytics/data": "^4.12.0" }
 }

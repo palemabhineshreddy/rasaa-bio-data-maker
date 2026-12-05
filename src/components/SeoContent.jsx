@@ -54,7 +54,7 @@ export function FormatLinks({ color }) {
             <ul style={{ padding: 0, margin: 0, listStyle: 'none' }}>
               {g.pages.filter(p => p.slug !== current).map(p => (
                 <li key={p.slug} style={{ margin: '4px 0', fontSize: 12, lineHeight: 1.45 }}>
-                  <a href={`/${p.slug}/`} style={{ color, textDecoration: 'none' }}>{p.h1}</a>
+                  <a href={`${import.meta.env.BASE_URL}${p.slug}/`} style={{ color, textDecoration: 'none' }}>{p.h1}</a>
                 </li>
               ))}
             </ul>

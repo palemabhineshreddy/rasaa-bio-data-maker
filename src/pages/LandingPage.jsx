@@ -1194,7 +1194,7 @@ export default function LandingPage({ onStart, onContinue, savedName }) {
 
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
             <p style={{ color: 'rgba(255,255,255,0.42)', fontSize: 12 }}>{t('footer_tagline')}</p>
-            <span style={{ color: 'rgba(255,255,255,0.42)', fontSize: 12 }}>© 2026 Bandhan · bandhan.app</span>
+            <span style={{ color: 'rgba(255,255,255,0.42)', fontSize: 12 }}>© 2026 Bandhan · The Wedding Labs</span>
           </div>
           <FormatLinks color="rgba(255,255,255,0.42)" />
         </div>

@@ -49,4 +49,4 @@ Allow: /
 User-agent: Bytespider
 Allow: /
 
-Sitemap: https://bandhan.app/sitemap.xml
+Sitemap: https://theweddinglabs.com/sitemap.xml
