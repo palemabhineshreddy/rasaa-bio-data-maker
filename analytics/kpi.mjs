@@ -57,21 +57,33 @@ for (const [d, ev, u] of events) row(iso(d))[EVENTS[ev]] = u
 for (const [d, dev, ev, u] of mobileEv) if (dev === 'mobile') row(iso(d))[ev === 'builder_started' ? 'mobile_builders' : 'mobile_downloads'] += u
 for (const [d, step, ev, u] of steps) if (step === '1') row(iso(d))[ev === 'step_viewed' ? 'step1_seen' : 'step1_done'] += u
 
-// Search Console (ADC token; runs ~3 days behind)
+// Search Console (ADC token; runs ~3 days behind). bandhan.app 301s to theweddinglabs.com since 2026-12-05,
+// so clicks move from one property to the other: add both, so search traffic reads as one line.
+const SC_SITES = ['sc-domain:bandhan.app', 'sc-domain:theweddinglabs.com']
+const scUsed = []
 try {
   const token = execSync('gcloud auth print-access-token --impersonate-service-account=ga4-reader@bandhan-analytics.iam.gserviceaccount.com --scopes=https://www.googleapis.com/auth/webmasters.readonly 2>/dev/null', { encoding: 'utf8' }).trim()
-  const res = await fetch('https://searchconsole.googleapis.com/webmasters/v3/sites/sc-domain%3Abandhan.app/searchAnalytics/query', {
-    method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', 'x-goog-user-project': 'bandhan-analytics' },
-    body: JSON.stringify({ startDate: START, endDate: END, dimensions: ['date'], rowLimit: 1000 }),
-  })
-  const j = await res.json()
-  if (!res.ok) throw new Error(JSON.stringify(j.error || j))
-  for (const r of j.rows || []) Object.assign(row(r.keys[0]), { google_clicks: r.clicks, google_views: r.impressions, google_position: Math.round(r.position * 10) / 10 })
+  const sum = new Map()   // date → { clicks, views, posWeighted }
+  for (const site of SC_SITES) {
+    const res = await fetch(`https://searchconsole.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`, {
+      method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', 'x-goog-user-project': 'bandhan-analytics' },
+      body: JSON.stringify({ startDate: START, endDate: END, dimensions: ['date'], rowLimit: 1000 }),
+    })
+    const j = await res.json()
+    if (!res.ok) { console.error(`Search Console ${site} skipped:`, j.error?.message || res.status); continue }
+    scUsed.push(site)
+    for (const r of j.rows || []) {
+      const t = sum.get(r.keys[0]) || { clicks: 0, views: 0, posWeighted: 0 }
+      t.clicks += r.clicks; t.views += r.impressions; t.posWeighted += r.position * r.impressions
+      sum.set(r.keys[0], t)
+    }
+  }
+  for (const [d, t] of sum) Object.assign(row(d), { google_clicks: t.clicks, google_views: t.views, google_position: t.views ? Math.round(t.posWeighted / t.views * 10) / 10 : null })
 } catch (e) { console.error('Search Console skipped:', e.message) }
 
 const rows = [...days.values()].sort((a, b) => (a.date < b.date ? -1 : 1))
 const meta = [
-  { label: 'Source', value: `Google Analytics 4 property ${PROPERTY} (users per day per event) and Google Search Console sc-domain:bandhan.app` },
+  { label: 'Source', value: `Google Analytics 4 property ${PROPERTY} (users per day per event) and Google Search Console ${scUsed.join(' + ') || '(not available)'}` },
   { label: 'Range', value: `${START} to ${END}` },
   { label: 'Pulled', value: new Date().toISOString().slice(0, 10) },
   { label: 'Notes', value: 'Builder step events start mid-October 2026. 20–21 Nov 2026 include local test traffic. Search Console runs ~3 days behind.' },
