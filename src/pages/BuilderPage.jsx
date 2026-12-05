@@ -8,6 +8,7 @@ import BioTemplate from '../components/BioTemplate'
 import LivePreview from '../components/LivePreview'
 import SortableFieldRow from '../components/SortableFieldRow'
 import Select from '../components/Select'
+import LazyMount from '../components/LazyMount'
 import DatePicker from '../components/DatePicker'
 import LanguageSwitcher from '../components/LanguageSwitcher'
 import { useLanguage } from '../contexts/LanguageContext'
@@ -1255,6 +1256,58 @@ function TryAnotherDesign({ formData, updateForm, onPicked, onOpenAll }) {
   )
 }
 
+/* ── Eye-button preview sheet: switch design without leaving the preview ── */
+function TemplateStrip({ formData, previewData, updateForm, onOpenAll }) {
+  const { t } = useLanguage()
+  const T = useBuilderTheme()
+  const current = formData.template || 'lotus'
+  const stripRef = useRef(null)
+
+  // Open with the chosen design in view
+  useEffect(() => {
+    const el = stripRef.current?.querySelector('[data-current="true"]')
+    if (el) stripRef.current.scrollLeft = el.offsetLeft - (stripRef.current.clientWidth - el.offsetWidth) / 2
+  }, [])
+
+  return (
+    <div style={{ borderRadius: 16, border: `1px solid ${T.borderStrong}`, background: T.cardBg, padding: '10px 12px 8px' }}>
+      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8, marginBottom: 8 }}>
+        <span style={{ fontSize: 12, fontWeight: 600, color: T.textMuted }}>{t('s_design')}</span>
+        <button type="button" onClick={onOpenAll}
+          style={{ fontSize: 12.5, fontWeight: 600, color: T.accentGold, background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>
+          {t('all_designs')} →
+        </button>
+      </div>
+      <div ref={stripRef} style={{ position: 'relative', display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 4, scrollbarWidth: 'none' }}>
+        {TEMPLATE_STYLES.filter(st => st.live).map(st => {
+          const on = st.id === current
+          return (
+            <button key={st.id} type="button" data-current={on} aria-pressed={on}
+              onClick={() => { if (!on) { track.templateSelected(st.id, st.name); updateForm({ template: st.id }) } }}
+              style={{ flexShrink: 0, width: 66, padding: 0, background: 'none', border: 'none', cursor: 'pointer', textAlign: 'center' }}>
+              <div style={{ position: 'relative', width: 66, height: 86, borderRadius: 9, overflow: 'hidden',
+                border: `2px solid ${on ? T.selectBorder : T.border}`, boxShadow: on ? `0 0 0 3px ${T.selectGlow}` : 'none',
+                background: T.photoBg }}>
+                <LazyMount minHeight={82} rootMargin="100px">
+                  <TemplateMiniPreview formData={{ ...previewData, template: st.id }} containerW={62} visibleH={82} />
+                </LazyMount>
+                {on && (
+                  <span style={{ position: 'absolute', top: 4, right: 4, width: 16, height: 16, borderRadius: '50%',
+                    background: T.selectBadge, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Check size={10} strokeWidth={3} />
+                  </span>
+                )}
+              </div>
+              <span style={{ display: 'block', fontSize: 11, marginTop: 4, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
+                color: on ? T.selectText : T.textMuted, fontWeight: on ? 700 : 500 }}>{st.name}</span>
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
 /* ── Preview: text size + letter case, with the resulting page count ── */
 function TextStylePanel({ formData, updateForm, exportRef }) {
   const { t } = useLanguage()
@@ -1992,7 +2045,9 @@ export default function BuilderPage({ formData, updateForm, onBack, onLeaveEarly
                   <X size={18} />
                 </button>
               </div>
-              <div style={{ marginBottom: 14 }}>
+              <div style={{ marginBottom: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <TemplateStrip formData={formData} previewData={previewFormData} updateForm={updateForm}
+                  onOpenAll={() => setShowDesignModal(true)} />
                 <TextStylePanel formData={formData} updateForm={updateForm} exportRef={downloadRef} />
               </div>
               <SidePanelPreview formData={previewFormData} />
