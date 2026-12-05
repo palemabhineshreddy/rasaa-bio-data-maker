@@ -27,9 +27,9 @@ const EVENTS = { builder_started: 'builders', preview_viewed: 'previews', pdf_do
   pdf_download_failed: 'failed_downloads', feedback_submitted: 'feedback', photo_uploaded: 'photos', template_selected: 'template_changes',
   whatsapp_shared: 'whatsapp_shares' }
 
-// Visitors per product. Every page tags itself with a GA4 content group (home, biodata, later invites,
+// Visitors per product. Every page tags itself with a GA4 content group (home, biodata, blog, later invites,
 // matchmaking) since 2026-12-05; earlier visits have none and were all the biodata app.
-const PRODUCTS = ['home', 'biodata', 'invites', 'matchmaking']
+const PRODUCTS = ['home', 'biodata', 'blog', 'invites', 'matchmaking']
 const [base, devices, sources, events, mobileEv, steps, products] = await Promise.all([
   run(['date'], ['totalUsers', 'newUsers', 'sessions', 'engagementRate']),
   run(['date', 'deviceCategory'], ['totalUsers']),

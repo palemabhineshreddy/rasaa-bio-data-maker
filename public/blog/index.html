@@ -3,6 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    if (/(^|\.)theweddinglabs\.com$/.test(location.hostname)) {
+      var ga = document.createElement('script'); ga.async = true;
+      ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-9DPTT7QLT6';
+      document.head.appendChild(ga);
+      gtag('js', new Date());
+      gtag('set', { content_group: 'blog' });   // product tag, see CLAUDE.md
+      gtag('config', 'G-9DPTT7QLT6');
+    }
+  </script>
   <title>Bandhan Blog | Marriage Biodata Tips, Guides & Real Advice</title>
   <meta name="description" content="Practical guides on writing your marriage biodata: what to include, how to write the About Me section, photo tips, format differences by religion, and mistakes that get biodatas ignored." />
   <meta name="robots" content="index, follow" />

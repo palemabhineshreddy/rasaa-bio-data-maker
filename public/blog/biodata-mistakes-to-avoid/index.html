@@ -3,6 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    if (/(^|\.)theweddinglabs\.com$/.test(location.hostname)) {
+      var ga = document.createElement('script'); ga.async = true;
+      ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-9DPTT7QLT6';
+      document.head.appendChild(ga);
+      gtag('js', new Date());
+      gtag('set', { content_group: 'blog' });   // product tag, see CLAUDE.md
+      gtag('config', 'G-9DPTT7QLT6');
+    }
+  </script>
   <title>5 Things That Make Families Dismiss Your Biodata Immediately | Bandhan</title>
   <meta name="description" content="Most biodatas are dismissed in under a minute. Here are the five things (length, photo, About Me, format, and contact info) that cause families to move on without calling." />
   <meta name="robots" content="index, follow" />
