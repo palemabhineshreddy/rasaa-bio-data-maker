@@ -82,6 +82,7 @@ Builder steps (0-indexed, `STEP_KEYS` array drives labels via i18n):
 | `src/components/LanguageSwitcher.jsx` | Globe icon dropdown in nav (landing + builder) |
 | `src/components/SortableFieldRow.jsx` | Drag-and-drop row wrapper with themed drag handle |
 | `src/components/Select.jsx` | Themed dropdown used for every builder select (popover on desktop, bottom sheet on phones). Don't use native `<select>`: iOS/Android show their own picker that ignores the theme |
+| `src/components/TemplateThumb.jsx` | Small design previews are pre-rendered images (`public/template-thumbs/<id>-160|320.webp`, ~3–8 KB). **After changing any template or a `SAMPLE_BY_TEMPLATE` persona, run `npm run thumbs`** (Playwright + `cwebp`) and commit the images. Drawing 19 live `LivePreview`s was slow on phones; only large previews render live |
 | `src/components/DatePicker.jsx` | Themed Date of Birth picker (year → month → day; years from 90 to 18 years ago). Replaces `<input type="date">`; value stays `YYYY-MM-DD` |
 | `src/utils/pdfExport.js` | PDF export — html2canvas snapshot |
 | `src/index.css` | Global Tailwind base + custom classes |
@@ -407,6 +408,8 @@ The 3 step boxes are connected by a single absolute horizontal line (`top: 43, h
 ---
 
 ## Builder Design Step (Step 6)
+
+> **Outdated:** the builder no longer has a Design step (5 steps; designs are picked in `BuilderTemplateModal`, the eye-button sheet and the Preview step's design row). `TemplateCard`, `DESIGN_SAMPLE` and `TemplateMiniPreview` were removed. The notes below are history.
 
 ### Layout
 - `flex-col sm:flex-row` — stacked on mobile, side-by-side from 640px+

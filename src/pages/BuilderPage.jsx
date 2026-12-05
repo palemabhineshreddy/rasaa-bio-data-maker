@@ -6,9 +6,9 @@ import { DndContext, closestCenter, PointerSensor, KeyboardSensor, useSensor, us
 import { SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy, arrayMove } from '@dnd-kit/sortable'
 import BioTemplate from '../components/BioTemplate'
 import LivePreview from '../components/LivePreview'
+import TemplateThumb from '../components/TemplateThumb'
 import SortableFieldRow from '../components/SortableFieldRow'
 import Select from '../components/Select'
-import LazyMount from '../components/LazyMount'
 import DatePicker from '../components/DatePicker'
 import LanguageSwitcher from '../components/LanguageSwitcher'
 import { useLanguage } from '../contexts/LanguageContext'
@@ -660,58 +660,6 @@ const TEMPLATE_STYLES = [
   { id: 'neo',       live: true,  name: 'Neo',        symbol: '◼', gradient: 'linear-gradient(135deg, #ffe033, #f5f4f0)', desc: 'Yellow header · Bold type · Neo-brutalist'      },
 ]
 
-/* Portrait thumbnail — matches PDF aspect ratio (760 : ~1060 ≈ 0.72) */
-function TemplateMiniPreview({ formData, containerW = 144, visibleH = 200 }) {
-  const naturalW = 760
-  const scale = containerW / naturalW
-  return (
-    <div style={{ width: containerW, height: visibleH, overflow: 'hidden' }}>
-      <div style={{ width: naturalW, transform: `scale(${scale})`, transformOrigin: 'top left', pointerEvents: 'none' }}>
-        <BioTemplate data={formData} />
-      </div>
-    </div>
-  )
-}
-
-function TemplateCard({ style, isSelected, formData, onSelect }) {
-  const T = useBuilderTheme()
-  const previewData = { ...DESIGN_SAMPLE, template: style.id }
-  return (
-    <div
-      onClick={() => style.live && onSelect(style)}
-      style={{ width: 180, flexShrink: 0, cursor: style.live ? 'pointer' : 'default' }}
-    >
-      <div style={{
-        height: 252, borderRadius: 16, overflow: 'hidden', position: 'relative',
-        border: isSelected ? `2px solid ${T.selectBorder}` : `1.5px solid ${T.border}`,
-        boxShadow: isSelected ? `0 0 0 3px ${T.selectGlow}, 0 12px 32px rgba(0,0,0,0.25)` : '0 4px 16px rgba(0,0,0,0.12)',
-        transition: 'border 0.2s, box-shadow 0.2s',
-      }}>
-        {style.live ? (
-          <TemplateMiniPreview formData={previewData} containerW={180} visibleH={252} />
-        ) : (
-          <div style={{ width: '100%', height: '100%', background: style.gradient, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, opacity: 0.6 }}>
-            <span style={{ fontSize: 40 }}>{style.symbol}</span>
-            <span style={{ fontSize: 9, fontWeight: 700, color: 'rgba(255,255,255,0.75)', letterSpacing: '0.14em', textTransform: 'uppercase' }}>Coming Soon</span>
-          </div>
-        )}
-        {isSelected && (
-          <div style={{ position: 'absolute', top: 10, right: 10, width: 24, height: 24, borderRadius: '50%', background: T.selectBadge, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 8px rgba(237,137,54,0.4)' }}>
-            <Check size={13} color="#fff" />
-          </div>
-        )}
-      </div>
-      <div style={{ padding: '8px 2px 0', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <span style={{ fontSize: 12, fontWeight: 600, color: isSelected ? T.text : T.textMuted }}>{style.name}</span>
-        {style.live
-          ? <span style={{ fontSize: 9, fontWeight: 700, color: '#22c55e', background: 'rgba(34,197,94,0.12)', border: '1px solid rgba(34,197,94,0.25)', padding: '2px 7px', borderRadius: 20 }}>Live</span>
-          : <span style={{ fontSize: 9, fontWeight: 600, color: T.textFaint, padding: '2px 4px', borderRadius: 20 }}>Soon</span>
-        }
-      </div>
-    </div>
-  )
-}
-
 /* Groups for the template picker modal */
 const TEMPLATE_GROUPS = [
   { label: 'Classic Collection', ids: ['lotus', 'artDeco', 'floralVine', 'peacock', 'mandala', 'celestial', 'bridal'] },
@@ -721,24 +669,6 @@ const TEMPLATE_GROUPS = [
 
 /* Shown in template cards when the user hasn't entered their name yet.
    Gives every template a beautiful preview instead of blank sections. */
-const DESIGN_SAMPLE = {
-  fullName: 'Priya Sharma', dateOfBirth: '14 Feb 1998', age: '26', gender: 'Female',
-  height: "5'4\"", weight: '55 kg', bloodGroup: 'B+',
-  religion: 'Hindu', caste: 'Brahmin', subCaste: 'Iyer', motherTongue: 'Telugu',
-  education: 'B.Tech (Computer Science)', college: 'JNTU Hyderabad',
-  occupation: 'Software Engineer', company: 'Infosys', income: '8 LPA', workLocation: 'Bengaluru',
-  fatherName: 'Ramesh Sharma', fatherOccupation: 'Retired Govt. Officer',
-  motherName: 'Sunita Sharma', motherOccupation: 'Homemaker',
-  brothers: '1 Elder Brother (Married)', sisters: 'None',
-  familyType: 'Nuclear', familyStatus: 'Middle Class', nativePlace: 'Tirupati, Andhra Pradesh',
-  about: 'Family-oriented and calm: loves classical dance, reading, and exploring new places.',
-  partnerExpectations: 'Looking for a well-educated, caring partner between 27–32.',
-  rashi: 'Vrishabha', nakshatra: 'Rohini', gotra: 'Kashyapa', manglik: 'No',
-  address: '12, MG Road, Koramangala', city: 'Bengaluru', state: 'Karnataka',
-  phone: '+91 90000 00000', email: 'priya.sharma@email.com',
-  photo: null, photoPosition: { x: 50, y: 20 }, sloganLanguage: 'telugu', customFields: [],
-}
-
 /* ── Uploaded photo: thumbnail + Adjust / Change / Remove ── */
 function PhotoPanel({ photo, onAdjust, onReplace, onRemove }) {
   const { t } = useLanguage()
@@ -1057,7 +987,7 @@ function BuilderTemplateModal({ s, formData, onClose, onSelect }) {
                   border: `2px solid ${current.id === st.id ? T.selectBorder : T.border}`,
                   boxShadow: current.id === st.id ? `0 0 10px ${T.selectGlow}` : 'none',
                   transition: 'border-color 0.18s, box-shadow 0.18s' }}>
-                  <LivePreview containerW={64} visibleH={90} shadow={false} template={st.id} />
+                  <TemplateThumb width={64} height={90} template={st.id} />
                 </div>
                 <span style={{ fontSize: 10, fontWeight: current.id === st.id ? 700 : 400,
                   color: current.id === st.id ? T.selectText : T.textFaint,
@@ -1270,10 +1200,8 @@ function TemplateStrip({ formData, updateForm, onOpenAll }) {
               <div style={{ position: 'relative', width: 76, height: 106, borderRadius: 9, overflow: 'hidden',
                 border: `2px solid ${on ? T.selectBorder : T.border}`, boxShadow: on ? `0 0 0 3px ${T.selectGlow}` : 'none',
                 background: T.photoBg }}>
-                {/* Full sample biodata (photo, every section) shows each design's character; the user's own sparse draft only showed a colour */}
-                <LazyMount minHeight={102} rootMargin="100px">
-                  <LivePreview containerW={72} visibleH={102} shadow={false} template={st.id} />
-                </LazyMount>
+                {/* Pre-rendered sample biodata: shows each design's character and loads fast (see TemplateThumb) */}
+                <TemplateThumb width={72} height={102} template={st.id} />
                 {on && (
                   <span style={{ position: 'absolute', top: 4, right: 4, width: 16, height: 16, borderRadius: '50%',
                     background: T.selectBadge, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>

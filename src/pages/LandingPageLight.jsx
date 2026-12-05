@@ -8,6 +8,7 @@ import LanguageSwitcher from '../components/LanguageSwitcher'
 import { useLanguage } from '../contexts/LanguageContext'
 import { useTheme } from '../contexts/ThemeContext'
 import LivePreview, { SAMPLE_BY_TEMPLATE } from '../components/LivePreview'
+import TemplateThumb from '../components/TemplateThumb'
 
 
 const fadeUp = {
@@ -60,7 +61,7 @@ function StyleCard({ s, i, onClick }) {
         transition: 'box-shadow 0.25s',
       }}>
         {s.live ? (
-          <LivePreview containerW={160} visibleH={224} shadow={false} template={s.id} />
+          <TemplateThumb width={160} height={224} template={s.id} />
         ) : (
           <div style={{ width: '100%', height: '100%', background: s.gradient, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, opacity: 0.7 }}>
             <span style={{ fontSize: 36 }}>{s.symbol}</span>
@@ -305,7 +306,7 @@ function TemplateModal({ s, onClose, onStart }) {
                   border: `2px solid ${current.id === st.id ? '#6b0f1a' : '#eadfce'}`,
                   boxShadow: current.id === st.id ? '0 0 0 3px rgba(10,10,10,0.08)' : 'none',
                   transition: 'border-color 0.18s, box-shadow 0.18s' }}>
-                  <LivePreview containerW={64} visibleH={90} shadow={false} template={st.id} />
+                  <TemplateThumb width={64} height={90} template={st.id} />
                 </div>
                 <span style={{ fontSize: 10, fontWeight: current.id === st.id ? 700 : 400,
                   color: current.id === st.id ? '#1d1311' : '#a39488',
@@ -751,7 +752,7 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
                       boxShadow: '0 4px 16px rgba(74,40,25,0.1)', transition: 'transform 0.2s' }}
                     onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.04)'}
                     onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}>
-                    <LivePreview containerW={84} visibleH={118} shadow={false} template={s.id} />
+                    <TemplateThumb width={84} height={118} template={s.id} />
                   </div>
                 ))}
               </div>
@@ -765,7 +766,7 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
                       boxShadow: '0 4px 16px rgba(74,40,25,0.1)', transition: 'transform 0.2s' }}
                     onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.04)'}
                     onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}>
-                    <LivePreview containerW={84} visibleH={118} shadow={false} template={s.id} />
+                    <TemplateThumb width={84} height={118} template={s.id} />
                   </div>
                 ))}
               </div>
