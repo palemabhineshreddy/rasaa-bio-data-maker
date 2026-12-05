@@ -7,6 +7,7 @@ import { SortableContext, sortableKeyboardCoordinates, verticalListSortingStrate
 import BioTemplate from '../components/BioTemplate'
 import LivePreview from '../components/LivePreview'
 import SortableFieldRow from '../components/SortableFieldRow'
+import Select from '../components/Select'
 import LanguageSwitcher from '../components/LanguageSwitcher'
 import { useLanguage } from '../contexts/LanguageContext'
 import { useTheme, useBuilderTheme } from '../contexts/ThemeContext'
@@ -33,7 +34,7 @@ const INPUT_HINTS = {
 function focusNextField(e) {
   if (e.key !== 'Enter') return
   e.preventDefault()
-  const fields = [...document.querySelectorAll('input.form-input, select.form-select, textarea.form-input')].filter(el => el.offsetParent)
+  const fields = [...document.querySelectorAll('input.form-input, .form-select, textarea.form-input')].filter(el => el.offsetParent)
   const next = fields[fields.indexOf(e.currentTarget) + 1]
   if (next) next.focus()
   else e.currentTarget.blur()
@@ -43,14 +44,13 @@ const Field = ({ label, name, formData, updateForm, type = 'text', placeholder, 
   <div>
     <label className="form-label">{label}</label>
     {options ? (
-      <select
+      <Select
         name={name}
-        className="form-select"
+        ariaLabel={label}
         value={formData[name]}
-        onChange={e => updateForm({ [name]: e.target.value })}
-      >
-        {options.map(o => <option key={o} value={o}>{o === '' ? 'Select' : o}</option>)}
-      </select>
+        options={options.map(o => ({ value: o, label: o === '' ? 'Not specified' : o }))}
+        onChange={v => updateForm({ [name]: v })}
+      />
     ) : (
       <input
         name={name}
@@ -576,28 +576,27 @@ function SloganPicker({ formData, updateForm }) {
       <SectionTitle>Invocation Slogan</SectionTitle>
       <div className="flex flex-wrap items-center gap-4">
         {isHindu ? (
-          <select
+          <Select
             name="sloganLanguage"
-            className="form-select text-sm max-w-xs"
-            style={{ paddingLeft: '1rem' }}
+            ariaLabel="Invocation Slogan"
+            className="text-sm max-w-xs"
             value={formData.sloganLanguage ?? 'auto'}
-            onChange={e => { track.sloganChanged(e.target.value); updateForm({ sloganLanguage: e.target.value }) }}
-          >
-            {SLOGAN_OPTIONS.map(o => (
-              <option key={o.value} value={o.value}>{o.label}</option>
-            ))}
-          </select>
+            options={SLOGAN_OPTIONS}
+            onChange={v => { track.sloganChanged(v); updateForm({ sloganLanguage: v }) }}
+          />
         ) : (
-          <select
+          <Select
             name="sloganLanguage"
-            className="form-select text-sm"
-            style={{ paddingLeft: '1rem', maxWidth: 260 }}
+            ariaLabel="Invocation Slogan"
+            className="text-sm"
+            style={{ maxWidth: 260 }}
             value={isHidden ? 'hide' : 'auto'}
-            onChange={e => updateForm({ sloganLanguage: e.target.value })}
-          >
-            <option value="auto">Show {RELIGION_DISPLAY_NAMES[relKey]} invocation</option>
-            <option value="hide">None (hide slogan)</option>
-          </select>
+            options={[
+              { value: 'auto', label: `Show ${RELIGION_DISPLAY_NAMES[relKey]} invocation` },
+              { value: 'hide', label: 'None (hide slogan)' },
+            ]}
+            onChange={v => updateForm({ sloganLanguage: v })}
+          />
         )}
         {slogan && (
           <span style={{ fontFamily: 'serif', fontSize: 14, color: T.accentGold, letterSpacing: '0.12em' }}>
@@ -1612,12 +1611,19 @@ export default function BuilderPage({ formData, updateForm, onBack, onLeaveEarly
 
   useEffect(() => {
     if (!pendingFocus) return
-    const timer = window.setTimeout(() => {
-      const field = document.querySelector(`[name="${pendingFocus}"]`)
-      field?.scrollIntoView({ block: 'center', behavior: 'smooth' })
-      field?.focus?.()
-      setPendingFocus('')
-    }, 250)
+    // The new step animates in, so its field may not exist yet: keep looking for up to ~2s
+    let tries = 0
+    let timer
+    const look = () => {
+      const field = [...document.querySelectorAll(`[name="${pendingFocus}"]`)].find(el => el.offsetParent)
+      if (field) {
+        field.scrollIntoView({ block: 'center', behavior: 'smooth' })
+        field.focus({ preventScroll: true })
+        setPendingFocus('')
+      } else if (++tries < 12) timer = window.setTimeout(look, 150)
+      else setPendingFocus('')
+    }
+    timer = window.setTimeout(look, 250)
 
     return () => window.clearTimeout(timer)
   }, [pendingFocus, step])
@@ -1765,18 +1771,13 @@ export default function BuilderPage({ formData, updateForm, onBack, onLeaveEarly
                   Templates
                 </button>
               </div>
-              <label className="md:self-end md:w-72" style={{ position: 'relative', display: 'block' }}>
-                <Search style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)',
-                  width: 14, height: 14, color: T.textFaint, pointerEvents: 'none' }} />
-                <select className="form-select text-sm" style={{ paddingLeft: '2.5rem' }}
-                  value="" onChange={event => jumpToField(event.target.value)}
-                  aria-label="Jump to a specific biodata field">
-                  <option value="">{t('b_jump_ph')}</option>
-                  {FIELD_JUMPS.map(field => (
-                    <option key={field.name} value={field.name}>{field.label}</option>
-                  ))}
-                </select>
-              </label>
+              <div className="md:self-end md:w-72">
+                <Select className="text-sm" icon={Search} searchable
+                  value="" placeholder={t('b_jump_ph')} searchPlaceholder={t('b_jump_ph')}
+                  ariaLabel={t('b_jump_ph')}
+                  options={FIELD_JUMPS.map(field => ({ value: field.name, label: field.label }))}
+                  onChange={jumpToField} />
+              </div>
             </div>
           </div>
         )}
