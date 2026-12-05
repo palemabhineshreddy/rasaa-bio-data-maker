@@ -8,6 +8,7 @@ import BioTemplate from '../components/BioTemplate'
 import LivePreview from '../components/LivePreview'
 import SortableFieldRow from '../components/SortableFieldRow'
 import Select from '../components/Select'
+import DatePicker from '../components/DatePicker'
 import LanguageSwitcher from '../components/LanguageSwitcher'
 import { useLanguage } from '../contexts/LanguageContext'
 import { useTheme, useBuilderTheme } from '../contexts/ThemeContext'
@@ -49,6 +50,13 @@ const Field = ({ label, name, formData, updateForm, type = 'text', placeholder, 
         ariaLabel={label}
         value={formData[name]}
         options={options.map(o => ({ value: o, label: o === '' ? 'Not specified' : o }))}
+        onChange={v => updateForm({ [name]: v })}
+      />
+    ) : type === 'date' ? (
+      <DatePicker
+        name={name}
+        ariaLabel={label}
+        value={formData[name]}
         onChange={v => updateForm({ [name]: v })}
       />
     ) : (
