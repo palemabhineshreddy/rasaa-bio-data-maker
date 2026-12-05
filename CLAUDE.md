@@ -17,6 +17,8 @@ Paths inside the app use `import.meta.env.BASE_URL` — never hardcode `/`. Lang
 - **theweddinglabs.com:** S3 website bucket `theweddinglabs.com` (ap-south-1, error doc `biodata/index.html`) + CloudFront `E2FOH636TB0D90` (403/404 → `/biodata/index.html` 200; function `theweddinglabs-www` sends www → apex) + Route 53.
 - **bandhan.app (old):** bucket `bandhan.app` + CloudFront `EJU1GGP7C6SYH`. After switch-over its viewer-request function `bandhan-to-theweddinglabs` (`redirect/bandhan-redirect.js`) 301s every path to the same page on the new domain, keeps the query string, still serves `/assets/*` (open tabs), and sends browsers with the `bandhan_draft` cookie to `/migrate.html` (`redirect/migrate.html`), which carries their saved draft across in `#import=` (see `src/utils/draftTransfer.js`). Keep bandhan.app registered (renews May 2027); decide on renewal from its CloudFront request count.
 
+**`main` is built for theweddinglabs.com/biodata/** (merged 2026-12-05, before switch-over). Never deploy `main` to the bandhan.app bucket: until the redirect is on, bandhan.app keeps serving tag `bandhan-app-final`; any urgent bandhan.app fix branches from that tag.
+
 Deploy commands (theweddinglabs.com):
 ```bash
 npm run build   # vite build → generate-seo-pages → postbuild-site
