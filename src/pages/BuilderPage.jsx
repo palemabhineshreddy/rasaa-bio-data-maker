@@ -1238,39 +1238,6 @@ const WA_FALLBACK_TEXT = encodeURIComponent(
 
 /* ── Preview: the user's own biodata in a few other designs; tap to switch ── */
 // Most downloads use the default design, whose users rated lowest, so offer alternatives right here
-function TryAnotherDesign({ formData, updateForm, onPicked, onOpenAll }) {
-  const { t } = useLanguage()
-  const T = useBuilderTheme()
-  const current = formData.template || 'lotus'
-  const options = TEMPLATE_STYLES.filter(s => s.live && s.id !== current).slice(0, 8)
-  return (
-    <div style={{ width: '100%', maxWidth: 420 }}>
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8 }}>
-        <p style={{ fontSize: 14, fontWeight: 600, color: T.text, margin: 0 }}>{t('try_design')}</p>
-        <button type="button" onClick={onOpenAll} style={{ fontSize: 13, fontWeight: 600, color: T.accentGold, background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>
-          {t('all_designs')} →
-        </button>
-      </div>
-      <p style={{ fontSize: 12, color: T.textMuted, margin: '2px 0 10px' }}>{t('try_design_sub')}</p>
-      <div style={{ display: 'flex', gap: 10, overflowX: 'auto', paddingBottom: 6 }}>
-        {options.map(style => (
-          <button key={style.id} type="button"
-            onClick={() => { track.templateSelected(style.id, style.name); updateForm({ template: style.id }); onPicked() }}
-            style={{ flexShrink: 0, padding: 0, background: 'none', border: 'none', cursor: 'pointer', textAlign: 'center' }}>
-            {/* Full sample biodata shows the design; the user's own (often short) draft only showed its colour */}
-            <div style={{ borderRadius: 10, overflow: 'hidden', border: `1px solid ${T.borderStrong}`, width: 96, height: 136, background: T.photoBg }}>
-              <LazyMount minHeight={136} rootMargin="100px">
-                <LivePreview containerW={96} visibleH={136} shadow={false} template={style.id} />
-              </LazyMount>
-            </div>
-            <span style={{ display: 'block', fontSize: 11.5, color: T.textMuted, marginTop: 5 }}>{style.name}</span>
-          </button>
-        ))}
-      </div>
-    </div>
-  )
-}
-
 /* ── Eye-button preview sheet: switch design without leaving the preview ── */
 function TemplateStrip({ formData, updateForm, onOpenAll }) {
   const { t } = useLanguage()
@@ -1385,7 +1352,6 @@ function PreviewStep({ formData, updateForm, onOpenTemplates, onBack, onEditStep
   const [showModal, setShowModal] = useState(false)
   const [downloadError, setDownloadError] = useState(false)
   const pdfBlobRef = useRef(null)
-  const previewTopRef = useRef(null)
 
   const handleDownload = async () => {
     setLoading(true)
@@ -1509,31 +1475,26 @@ function PreviewStep({ formData, updateForm, onOpenTemplates, onBack, onEditStep
         </div>
       )}
 
-      <div ref={previewTopRef} style={{ display: 'flex', justifyContent: 'center', scrollMarginTop: 80 }}>
+      <div style={{ display: 'flex', justifyContent: 'center' }}>
         <div style={{ width: '100%', maxWidth: 420 }} className="space-y-3">
+          {/* Edit shortcuts: one swipeable line, not a card at the bottom */}
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6 }}>
+            <span style={{ fontSize: 12, fontWeight: 600, color: T.textMuted, flexShrink: 0, paddingTop: 7 }}>{t('prev_edit_short')}</span>
+            <div style={{ position: 'relative', flex: 1, minWidth: 0 }}>
+              <div className="sm:flex-wrap sm:!pr-0" style={{ display: 'flex', gap: 5, overflowX: 'auto', scrollbarWidth: 'none', paddingRight: 24 }}>
+                {steps.map((label, index) => (
+                  <button key={index} onClick={() => onEditStep(index)}
+                    style={{ flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: 4, padding: '6px 8px', borderRadius: 999, fontSize: 12.5, fontWeight: 500, whiteSpace: 'nowrap', cursor: 'pointer', background: T.previewEditBg, border: `1px solid ${T.borderStrong}`, color: T.previewEditText }}>
+                    <Pencil size={11} /> {label}
+                  </button>
+                ))}
+              </div>
+              <div className="sm:hidden" style={{ position: 'absolute', top: 0, right: 0, bottom: 0, width: 28, pointerEvents: 'none', background: T.scrollFadeRight }} />
+            </div>
+          </div>
+          <TemplateStrip formData={formData} updateForm={updateForm} onOpenAll={onOpenTemplates} />
           <TextStylePanel formData={formData} updateForm={updateForm} exportRef={exportRef} />
           <SidePanelPreview formData={applyEnabledSections(formData)} />
-        </div>
-      </div>
-
-      <div style={{ display: 'flex', justifyContent: 'center' }}>
-        <TryAnotherDesign formData={formData} updateForm={updateForm} onOpenAll={onOpenTemplates}
-          onPicked={() => previewTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
-      </div>
-
-      {/* Edit shortcuts */}
-      <div style={{ display: 'flex', justifyContent: 'center' }}>
-        <div style={{ width: '100%', maxWidth: 420, borderRadius: 16, border: `1px solid ${T.border}`, background: T.cardBg, padding: '12px 14px' }}>
-          <p style={{ fontSize: 14, fontWeight: 600, color: T.text, margin: 0 }}>{t('prev_change_q')}</p>
-          <p style={{ fontSize: 12, color: T.textMuted, margin: '2px 0 10px' }}>{t('prev_change_sub')}</p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            {steps.map((label, index) => (
-              <button key={index} onClick={() => onEditStep(index)}
-                style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '6px 12px', borderRadius: 999, fontSize: 13, cursor: 'pointer', background: T.previewEditBg, border: `1px solid ${T.borderStrong}`, color: T.previewEditText }}>
-                <Pencil size={12} /> {label}
-              </button>
-            ))}
-          </div>
         </div>
       </div>
 
