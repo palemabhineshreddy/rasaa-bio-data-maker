@@ -5,12 +5,17 @@ const MM_PER_CSS_PX = 25.4 / 96
 const MAX_CANVAS_PIXELS = 12_000_000
 const MAX_CANVAS_SIDE = 4096
 
-function safeFileName(name) {
-  return String(name || 'biodata')
+// "Priya Reddy" → priya-reddy-biodata.pdf, "ప్రియ రెడ్డి" → ప్రియ-రెడ్డి-biodata.pdf, no name → biodata.pdf.
+// Keeps letters of every script (\p{M} = Indic vowel signs); a–z only used to wipe out Indian-language names.
+export function pdfFileName(name) {
+  const slug = String(name || '')
+    .normalize('NFC')
     .trim()
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '') || 'biodata'
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60)
+  return slug ? `${slug}-biodata.pdf` : 'biodata.pdf'
 }
 
 async function buildPDF(element, name) {
@@ -54,7 +59,7 @@ async function buildPDF(element, name) {
     element.style.zoom = prevZoom
   }
 
-  return { pdf, fileName: `${safeFileName(name)}-biodata.pdf` }
+  return { pdf, fileName: pdfFileName(name) }
 }
 
 // Split the biodata into A4 pages. Each page is a copy of the template cut to A4 height that shows

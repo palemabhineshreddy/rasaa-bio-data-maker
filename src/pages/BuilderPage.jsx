@@ -16,7 +16,7 @@ import { useTheme, useBuilderTheme } from '../contexts/ThemeContext'
 import { preparePhoto, cropToImage, PHOTO_MAX_BYTES } from '../utils/photo'
 import PhotoCropModal from '../components/PhotoCropModal'
 import ExitSurvey, { exitSurveyAvailable } from '../components/ExitSurvey'
-import { exportPDF, paginate } from '../utils/pdfExport'
+import { exportPDF, paginate, pdfFileName } from '../utils/pdfExport'
 import { TEXT_SIZES } from '../utils/textStyle'
 import { track } from '../utils/analytics'
 import { DEFAULT_FIELD_ORDER, getSectionOrder, customFieldKey } from '../utils/fieldGroups'
@@ -1291,7 +1291,7 @@ function PreviewStep({ formData, updateForm, onOpenTemplates, onBack, onEditStep
     setShowModal(false)
     setDownloadError(false)
     try {
-      const { blob } = await exportPDF(exportRef.current, formData.fullName || 'biodata')
+      const { blob } = await exportPDF(exportRef.current, formData.fullName)
       pdfBlobRef.current = blob
       setDownloaded(true)
       // Ask for feedback at most once per session — repeat downloads (edits, re-generates)
@@ -1312,12 +1312,12 @@ function PreviewStep({ formData, updateForm, onOpenTemplates, onBack, onEditStep
   const handleShare = async () => {
     // Generate PDF if not yet downloaded
     let blob = pdfBlobRef.current
-    let fileName = `${(formData.fullName || 'biodata').toLowerCase().replace(/[^a-z0-9]+/g, '-')}-biodata.pdf`
+    let fileName = pdfFileName(formData.fullName)
 
     if (!blob) {
       setSharing(true)
       try {
-        const result = await exportPDF(exportRef.current, formData.fullName || 'biodata')
+        const result = await exportPDF(exportRef.current, formData.fullName)
         blob = result.blob
         fileName = result.fileName
         pdfBlobRef.current = blob
@@ -1558,7 +1558,7 @@ export default function BuilderPage({ formData, updateForm, onBack, onLeaveEarly
     setShowFeedbackModal(false)
     setQuickDownloadError(false)
     try {
-      await exportPDF(downloadRef.current, formData.fullName || 'biodata')
+      await exportPDF(downloadRef.current, formData.fullName)
       track.pdfDownloaded(formData.template || 'lotus')
       // Ask for feedback at most once per session, shared with the PreviewStep download button
       if (!feedbackShown) {
