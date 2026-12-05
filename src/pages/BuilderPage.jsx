@@ -1169,7 +1169,7 @@ const WA_FALLBACK_TEXT = encodeURIComponent(
 /* ── Preview: the user's own biodata in a few other designs; tap to switch ── */
 // Most downloads use the default design, whose users rated lowest, so offer alternatives right here
 /* ── Eye-button preview sheet: switch design without leaving the preview ── */
-function TemplateStrip({ formData, updateForm, onOpenAll }) {
+function TemplateStrip({ formData, updateForm, onOpenAll, gridFromMd = false }) {
   const { t } = useLanguage()
   const T = useBuilderTheme()
   const current = formData.template || 'lotus'
@@ -1177,8 +1177,11 @@ function TemplateStrip({ formData, updateForm, onOpenAll }) {
 
   // Open with the chosen design in view
   useEffect(() => {
-    const el = stripRef.current?.querySelector('[data-current="true"]')
-    if (el) stripRef.current.scrollLeft = el.offsetLeft - (stripRef.current.clientWidth - el.offsetWidth) / 2
+    const box = stripRef.current
+    const el = box?.querySelector('[data-current="true"]')
+    if (!el) return
+    if (box.scrollWidth > box.clientWidth) box.scrollLeft = el.offsetLeft - (box.clientWidth - el.offsetWidth) / 2
+    else box.scrollTop = el.offsetTop - 8   // grid layout scrolls vertically
   }, [])
 
   return (
@@ -1190,7 +1193,9 @@ function TemplateStrip({ formData, updateForm, onOpenAll }) {
           {t('all_designs')} →
         </button>
       </div>
-      <div ref={stripRef} style={{ position: 'relative', display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 4, scrollbarWidth: 'none' }}>
+      <div ref={stripRef}
+        className={gridFromMd ? 'md:!grid md:grid-cols-[repeat(auto-fill,76px)] md:justify-between md:!overflow-x-hidden md:!overflow-y-auto md:max-h-[296px] md:!pb-0 md:pr-1 md:![scrollbar-width:thin]' : undefined}
+        style={{ position: 'relative', display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 4, scrollbarWidth: 'none' }}>
         {TEMPLATE_STYLES.filter(st => st.live).map(st => {
           const on = st.id === current
           return (
@@ -1403,15 +1408,18 @@ function PreviewStep({ formData, updateForm, onOpenTemplates, onBack, onEditStep
         </div>
       )}
 
-      <div style={{ display: 'flex', justifyContent: 'center' }}>
-        <div style={{ width: '100%', maxWidth: 420 }} className="space-y-3">
+      {/* Phones: one 420px column. iPad and up: controls on the left (sticky), the biodata large on the right */}
+      <div className="flex flex-col items-center md:grid md:grid-cols-[300px_minmax(0,1fr)] lg:grid-cols-[340px_minmax(0,1fr)] md:items-start gap-3 md:gap-8">
+        <div className="w-full max-w-[420px] md:max-w-none md:sticky md:top-20 space-y-3">
           {/* Edit shortcuts: one swipeable line, not a card at the bottom */}
-          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6 }}>
-            <span style={{ fontSize: 12, fontWeight: 600, color: T.textMuted, flexShrink: 0, paddingTop: 7 }}>{t('prev_edit_short')}</span>
-            <div style={{ position: 'relative', flex: 1, minWidth: 0 }}>
-              <div className="sm:flex-wrap sm:!pr-0" style={{ display: 'flex', gap: 5, overflowX: 'auto', scrollbarWidth: 'none', paddingRight: 24 }}>
+          {/* iPad/desktop: a card like Design and Text size, chips in a 3-column grid */}
+          <div className="md:flex-col md:!gap-2 md:rounded-2xl md:px-3 md:py-2.5 md:[border:1px_solid_var(--edit-border)] md:[background:var(--edit-bg)]"
+            style={{ display: 'flex', alignItems: 'flex-start', gap: 6, '--edit-border': T.borderStrong, '--edit-bg': T.cardBg }}>
+            <span className="md:!pt-0" style={{ fontSize: 12, fontWeight: 600, color: T.textMuted, flexShrink: 0, paddingTop: 7 }}>{t('prev_edit_short')}</span>
+            <div className="md:w-full" style={{ position: 'relative', flex: 1, minWidth: 0 }}>
+              <div className="sm:flex-wrap sm:!pr-0 md:!grid md:grid-cols-3" style={{ display: 'flex', gap: 5, overflowX: 'auto', scrollbarWidth: 'none', paddingRight: 24 }}>
                 {steps.map((label, index) => (
-                  <button key={index} onClick={() => onEditStep(index)}
+                  <button key={index} onClick={() => onEditStep(index)} className="md:justify-center"
                     style={{ flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: 4, padding: '6px 8px', borderRadius: 999, fontSize: 12.5, fontWeight: 500, whiteSpace: 'nowrap', cursor: 'pointer', background: T.previewEditBg, border: `1px solid ${T.borderStrong}`, color: T.previewEditText }}>
                     <Pencil size={11} /> {label}
                   </button>
@@ -1420,8 +1428,10 @@ function PreviewStep({ formData, updateForm, onOpenTemplates, onBack, onEditStep
               <div className="sm:hidden" style={{ position: 'absolute', top: 0, right: 0, bottom: 0, width: 28, pointerEvents: 'none', background: T.scrollFadeRight }} />
             </div>
           </div>
-          <TemplateStrip formData={formData} updateForm={updateForm} onOpenAll={onOpenTemplates} />
+          <TemplateStrip formData={formData} updateForm={updateForm} onOpenAll={onOpenTemplates} gridFromMd />
           <TextStylePanel formData={formData} updateForm={updateForm} exportRef={exportRef} />
+        </div>
+        <div className="w-full max-w-[420px] md:max-w-[680px] md:justify-self-center">
           <SidePanelPreview formData={applyEnabledSections(formData)} />
         </div>
       </div>
