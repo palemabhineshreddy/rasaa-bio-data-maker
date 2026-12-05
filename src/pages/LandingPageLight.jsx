@@ -55,7 +55,7 @@ function StyleCard({ s, i, onClick }) {
     >
       <div style={{
         height: 224, borderRadius: 16, overflow: 'hidden', position: 'relative',
-        border: '1.5px solid #e5e7eb',
+        border: '1.5px solid #eadfce',
         boxShadow: s.live ? '0 8px 32px rgba(0,0,0,0.1)' : '0 4px 12px rgba(0,0,0,0.06)',
         transition: 'box-shadow 0.25s',
       }}>
@@ -148,7 +148,7 @@ function TemplateRow({ groupStyles, onSelect }) {
               background: 'linear-gradient(to right, #ffffff 35%, transparent)' }}>
             <motion.button onClick={() => scrollTo(-1)} aria-label="Scroll templates left"
               style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 8, color: '#6b7280', display: 'flex' }}
-              whileHover={{ scale: 1.3, color: '#0a0a0a' }} whileTap={{ scale: 0.85 }} transition={{ duration: 0.15 }}>
+              whileHover={{ scale: 1.3, color: '#1d1311' }} whileTap={{ scale: 0.85 }} transition={{ duration: 0.15 }}>
               <ChevronLeft size={20} />
             </motion.button>
           </motion.div>
@@ -175,7 +175,7 @@ function TemplateRow({ groupStyles, onSelect }) {
               background: 'linear-gradient(to left, #ffffff 35%, transparent)' }}>
             <motion.button onClick={() => scrollTo(1)} aria-label="Scroll templates right"
               style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 8, color: '#6b7280', display: 'flex' }}
-              whileHover={{ scale: 1.3, color: '#0a0a0a' }} whileTap={{ scale: 0.85 }} transition={{ duration: 0.15 }}>
+              whileHover={{ scale: 1.3, color: '#1d1311' }} whileTap={{ scale: 0.85 }} transition={{ duration: 0.15 }}>
               <ChevronRight size={20} />
             </motion.button>
           </motion.div>
@@ -235,24 +235,24 @@ function TemplateModal({ s, onClose, onStart }) {
         exit={{ opacity: 0, scale: 0.93, y: 24 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         onClick={e => e.stopPropagation()}
-        style={{ background: '#ffffff', borderRadius: isMobile ? 20 : 24, overflow: 'hidden',
-          border: '1px solid #e5e7eb', width: '100%', maxWidth: 880, maxHeight: '90vh',
+        style={{ background: '#fffdf9', borderRadius: isMobile ? 20 : 24, overflow: 'hidden',
+          border: '1px solid #eadfce', width: '100%', maxWidth: 880, maxHeight: '90vh',
           display: 'flex', flexDirection: 'column' }}
       >
         {/* Header */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between',
           padding: isMobile ? '12px 16px' : '16px 28px',
-          borderBottom: '1px solid #f3f4f6', flexShrink: 0 }}>
+          borderBottom: '1px solid #efe4d4', flexShrink: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
             <span style={{ fontSize: isMobile ? 18 : 22, flexShrink: 0 }}>{current.symbol}</span>
-            <span style={{ fontSize: isMobile ? 15 : 17, fontWeight: 700, color: '#0a0a0a', fontFamily: "'Playfair Display', Georgia, serif",
+            <span style={{ fontSize: isMobile ? 15 : 17, fontWeight: 700, color: '#1d1311', fontFamily: "'Playfair Display', Georgia, serif",
               overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{current.name}</span>
             {current.live && <span style={{ fontSize: 10, fontWeight: 700, color: '#16a34a', background: 'rgba(22,163,74,0.08)',
               border: '1px solid rgba(22,163,74,0.2)', padding: '3px 8px', borderRadius: 20, letterSpacing: '0.08em', flexShrink: 0 }}>
               {t('tpl_available')}
             </span>}
           </div>
-          <button onClick={onClose} style={{ width: 34, height: 34, borderRadius: '50%', border: '1px solid #e5e7eb',
+          <button onClick={onClose} style={{ width: 34, height: 34, borderRadius: '50%', border: '1px solid #eadfce',
             background: 'transparent', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center',
             color: '#6b7280', flexShrink: 0, marginLeft: 12 }}>
             <X size={15} />
@@ -262,7 +262,7 @@ function TemplateModal({ s, onClose, onStart }) {
         {/* Preview — scrollable */}
         <div style={{ overflowY: 'auto', flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column',
           alignItems: 'center', padding: isMobile ? `16px ${bodyPadH}px 12px` : '24px 28px 16px',
-          background: '#fafafa' }}>
+          background: '#f8f1e6' }}>
           <AnimatePresence mode="wait">
             <motion.div key={current.id}
               initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
@@ -273,7 +273,7 @@ function TemplateModal({ s, onClose, onStart }) {
         </div>
 
         {/* Thumbnail strip — group tabs + templates */}
-        <div style={{ flexShrink: 0, borderTop: '1px solid #f3f4f6', background: '#f9fafb' }}>
+        <div style={{ flexShrink: 0, borderTop: '1px solid #efe4d4', background: '#fbf6ee' }}>
           {/* Group tabs */}
           <div style={{ display: 'flex', gap: 6, padding: '10px 16px 8px',
             overflowX: 'auto', scrollbarWidth: 'none', msOverflowStyle: 'none' }}
@@ -282,9 +282,9 @@ function TemplateModal({ s, onClose, onStart }) {
               <button key={group.labelKey} onClick={() => setActiveGroup(gi)} style={{
                 padding: '5px 14px', borderRadius: 100, fontSize: 11, fontWeight: 600,
                 cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0,
-                background: activeGroup === gi ? '#0a0a0a' : '#ffffff',
-                color: activeGroup === gi ? '#ffffff' : '#6b7280',
-                border: activeGroup === gi ? '1px solid #0a0a0a' : '1px solid #e5e7eb',
+                background: activeGroup === gi ? '#6b0f1a' : '#fffdf9',
+                color: activeGroup === gi ? '#fffdf9' : '#6b7280',
+                border: activeGroup === gi ? '1px solid #6b0f1a' : '1px solid #eadfce',
                 transition: 'all 0.18s',
               }}>
                 {t(group.labelKey)}
@@ -302,13 +302,13 @@ function TemplateModal({ s, onClose, onStart }) {
                 style={{ flexShrink: 0, cursor: 'pointer', display: 'flex', flexDirection: 'column',
                   alignItems: 'center', gap: 4 }}>
                 <div style={{ borderRadius: 8, overflow: 'hidden',
-                  border: `2px solid ${current.id === st.id ? '#0a0a0a' : '#e5e7eb'}`,
+                  border: `2px solid ${current.id === st.id ? '#6b0f1a' : '#eadfce'}`,
                   boxShadow: current.id === st.id ? '0 0 0 3px rgba(10,10,10,0.08)' : 'none',
                   transition: 'border-color 0.18s, box-shadow 0.18s' }}>
                   <LivePreview containerW={64} visibleH={90} shadow={false} template={st.id} />
                 </div>
                 <span style={{ fontSize: 10, fontWeight: current.id === st.id ? 700 : 400,
-                  color: current.id === st.id ? '#0a0a0a' : '#9ca3af',
+                  color: current.id === st.id ? '#1d1311' : '#9ca3af',
                   whiteSpace: 'nowrap', transition: 'color 0.18s' }}>
                   {st.name}
                 </span>
@@ -319,7 +319,7 @@ function TemplateModal({ s, onClose, onStart }) {
 
         {/* CTA footer */}
         <div style={{ flexShrink: 0, padding: isMobile ? '12px 16px 18px' : '14px 28px 20px',
-          borderTop: '1px solid #f3f4f6', background: '#ffffff',
+          borderTop: '1px solid #efe4d4', background: '#fffdf9',
           display: 'flex', justifyContent: 'center' }}>
           <button onClick={() => onStart(current.id)} className="btn-black"
             style={{ padding: isMobile ? '11px 28px' : '13px 40px', fontSize: 15,
@@ -342,7 +342,7 @@ function TemplatesSection({ onStart }) {
   const groupStyles = STYLES.filter(s => currentGroup.ids.includes(s.id))
 
   return (
-    <section id="templates" style={{ background: '#f9fafb', padding: 'clamp(48px, 8vw, 96px) 0' }}>
+    <section id="templates" style={{ background: '#fbf6ee', padding: 'clamp(48px, 8vw, 96px) 0' }}>
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
 
         <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
@@ -351,7 +351,7 @@ function TemplatesSection({ onStart }) {
           <p style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase',
             color: '#6b7280', marginBottom: 16 }}>{t('tpl_label')}</p>
           <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 700,
-            lineHeight: 1.2, color: '#0a0a0a', marginBottom: 16 }}>
+            lineHeight: 1.2, color: '#1d1311', marginBottom: 16 }}>
             {t('tpl_title').split('\n').map((line, i) => <span key={i}>{line}{i === 0 && <br />}</span>)}
           </h2>
           <p style={{ color: '#6b7280', maxWidth: 480, margin: '0 auto', fontSize: 16, lineHeight: 1.7 }}>
@@ -369,14 +369,14 @@ function TemplatesSection({ onStart }) {
                 <button key={group.labelKey} onClick={() => setActiveGroup(gi)} style={{
                   padding: '8px 18px', borderRadius: 100, fontSize: 13, fontWeight: 600,
                   cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0,
-                  background: activeGroup === gi ? '#0a0a0a' : '#ffffff',
-                  color: activeGroup === gi ? '#ffffff' : '#6b7280',
-                  border: `1px solid ${activeGroup === gi ? '#0a0a0a' : '#e5e7eb'}`,
+                  background: activeGroup === gi ? '#6b0f1a' : '#fffdf9',
+                  color: activeGroup === gi ? '#fffdf9' : '#6b7280',
+                  border: `1px solid ${activeGroup === gi ? '#6b0f1a' : '#eadfce'}`,
                   transition: 'all 0.2s',
                 }}>
                   {t(group.labelKey)}
                   <span style={{ marginLeft: 7, fontSize: 11, opacity: 0.6,
-                    background: activeGroup === gi ? 'rgba(255,255,255,0.15)' : '#f3f4f6',
+                    background: activeGroup === gi ? 'rgba(255,255,255,0.15)' : '#f5ecdf',
                     padding: '1px 6px', borderRadius: 10 }}>
                     {group.ids.length}
                   </span>
@@ -428,7 +428,7 @@ function scrollToGuide(e) {
   go()
   setTimeout(go, 400)
 }
-const HERO_COLOR = '#0a0a0a'
+const HERO_COLOR = '#1d1311'
 
 export default function LandingPageLight({ onStart, onContinue, savedName }) {
   const { t, lang, setLang, LANGUAGES } = useLanguage()
@@ -455,13 +455,13 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
   ]
 
   return (
-    <div style={{ background: '#ffffff', minHeight: '100vh', color: '#0a0a0a' }}>
+    <div style={{ background: '#fffdf9', minHeight: '100vh', color: '#1d1311' }}>
 
       {/* ── STICKY NAV ── */}
       <header style={{
         position: 'sticky', top: 0, zIndex: 100,
-        background: '#ffffff',
-        borderBottom: scrolled ? '1px solid #f3f4f6' : '1px solid transparent',
+        background: '#fffdf9',
+        borderBottom: scrolled ? '1px solid #efe4d4' : '1px solid transparent',
         transition: 'border-color 0.2s',
       }}>
         <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 clamp(16px, 4vw, 24px)',
@@ -472,11 +472,11 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
             transition={{ duration: 0.5 }}
             style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'default', flexShrink: 0 }}>
             <div style={{ width: 28, height: 28, borderRadius: 6,
-              background: '#0a0a0a',
+              background: '#6b0f1a',
               display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <span style={{ fontFamily: 'Georgia, serif', fontSize: 15, fontWeight: 700, color: '#ffffff', lineHeight: 1 }}>B</span>
+              <span style={{ fontFamily: 'Georgia, serif', fontSize: 15, fontWeight: 700, color: '#e9d49a', lineHeight: 1 }}>B</span>
             </div>
-            <span className="hidden sm:inline" style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 20, fontWeight: 700, color: '#0a0a0a', letterSpacing: '-0.01em' }}>Bandhan</span>
+            <span className="hidden sm:inline" style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 20, fontWeight: 700, color: '#1d1311', letterSpacing: '-0.01em' }}>Bandhan</span>
           </motion.div>
 
           {/* Nav links – laptop/desktop only, everything else uses the hamburger menu */}
@@ -484,7 +484,7 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
             {NAV_LINKS.map(([href, label]) => (
               <a key={href} href={href}
                 style={{ fontSize: 13, fontWeight: 500, textDecoration: 'none', transition: 'color 0.2s', color: '#6b7280' }}
-                onMouseEnter={e => { e.currentTarget.style.color = '#0a0a0a' }}
+                onMouseEnter={e => { e.currentTarget.style.color = '#1d1311' }}
                 onMouseLeave={e => { e.currentTarget.style.color = '#6b7280' }}>
                 {label}
               </a>
@@ -535,7 +535,7 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
               initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }}
               transition={{ type: 'spring', damping: 26, stiffness: 300 }}
               onClick={e => e.stopPropagation()}
-              style={{ background: '#ffffff', borderTopLeftRadius: 28, borderTopRightRadius: 28,
+              style={{ background: '#fffdf9', borderTopLeftRadius: 28, borderTopRightRadius: 28,
                 width: '100%', maxWidth: 480, maxHeight: '85vh', overflowY: 'auto', padding: '10px 24px 28px',
                 boxShadow: '0 -8px 32px rgba(0,0,0,0.12)' }}
             >
@@ -545,14 +545,14 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
 
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 22 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-                  <div style={{ width: 26, height: 26, borderRadius: 7, background: '#0a0a0a',
+                  <div style={{ width: 26, height: 26, borderRadius: 7, background: '#6b0f1a',
                     display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <span style={{ fontFamily: 'Georgia, serif', fontSize: 14, fontWeight: 700, color: '#ffffff', lineHeight: 1 }}>B</span>
+                    <span style={{ fontFamily: 'Georgia, serif', fontSize: 14, fontWeight: 700, color: '#e9d49a', lineHeight: 1 }}>B</span>
                   </div>
-                  <span style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 17, fontWeight: 700, color: '#0a0a0a' }}>Menu</span>
+                  <span style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 17, fontWeight: 700, color: '#1d1311' }}>Menu</span>
                 </div>
                 <button onClick={() => setShowMobileMenu(false)} aria-label="Close menu"
-                  style={{ background: '#f3f4f6', border: 'none', cursor: 'pointer', color: '#6b7280',
+                  style={{ background: '#f5ecdf', border: 'none', cursor: 'pointer', color: '#6b7280',
                     width: 32, height: 32, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <X size={16} />
                 </button>
@@ -567,12 +567,12 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
                       initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: i * 0.05, duration: 0.25 }}
                       style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: 16, fontWeight: 600,
-                        color: '#0a0a0a', textDecoration: 'none', padding: '13px 10px', borderRadius: 12 }}
-                      onMouseEnter={e => e.currentTarget.style.background = '#f9fafb'}
+                        color: '#1d1311', textDecoration: 'none', padding: '13px 10px', borderRadius: 12 }}
+                      onMouseEnter={e => e.currentTarget.style.background = '#fbf6ee'}
                       onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
                       <span style={{ width: 34, height: 34, borderRadius: 10, flexShrink: 0,
-                        background: '#f3f4f6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        <Icon size={16} color="#0a0a0a" />
+                        background: '#f5ecdf', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <Icon size={16} color="#1d1311" />
                       </span>
                       {label}
                       <ChevronRight size={15} style={{ marginLeft: 'auto', color: '#6b7280' }} />
@@ -593,9 +593,9 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
                   {LANGUAGES.map(l => (
                     <button key={l.code} onClick={() => { setLang(l.code); setShowMobileMenu(false) }}
                       style={{ padding: '10px 4px', borderRadius: 10, fontSize: 13, fontWeight: 600, cursor: 'pointer',
-                        background: lang === l.code ? '#0a0a0a' : '#f9fafb',
-                        border: `1px solid ${lang === l.code ? '#0a0a0a' : '#e5e7eb'}`,
-                        color: lang === l.code ? '#ffffff' : '#374151' }}>
+                        background: lang === l.code ? '#6b0f1a' : '#fbf6ee',
+                        border: `1px solid ${lang === l.code ? '#6b0f1a' : '#eadfce'}`,
+                        color: lang === l.code ? '#fffdf9' : '#374151' }}>
                       {l.nativeName}
                     </button>
                   ))}
@@ -623,7 +623,7 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
 
       {/* ── HERO ── */}
       <section className="flex items-start xl:min-h-[92vh] xl:items-center"
-        style={{ background: '#ffffff', position: 'relative', overflowX: 'clip' }}>
+        style={{ background: '#fffdf9', position: 'relative', overflowX: 'clip' }}>
 
         <div style={{ maxWidth: 1280, margin: '0 auto', padding: 'clamp(48px, 8vw, 80px) clamp(16px, 4vw, 24px)', width: '100%',
           display: 'flex', alignItems: 'center', gap: 'clamp(24px, 4vw, 48px)', position: 'relative', zIndex: 1 }}>
@@ -634,7 +634,7 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
             {/* Badge */}
             <motion.div custom={0} variants={fadeUp} initial="hidden" animate="show"
               style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '6px 14px',
-                borderRadius: 100, background: '#f3f4f6', border: '1px solid #e5e7eb',
+                borderRadius: 100, background: '#f5ecdf', border: '1px solid #eadfce',
                 marginBottom: 32 }}>
               <Sparkles style={{ width: 13, height: 13, color: '#6b7280' }} />
               <span style={{ fontSize: 12, fontWeight: 600, color: '#6b7280', letterSpacing: '0.04em' }}>{t('badge')}</span>
@@ -651,11 +651,11 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
             <motion.h1 custom={1} variants={fadeUp} initial="hidden" animate="show"
               style={{ fontFamily: "'Playfair Display', Georgia, serif",
                 fontSize: 'clamp(28px, 6vw, 78px)',
-                fontWeight: 700, lineHeight: 1.07, color: '#0a0a0a', marginBottom: 28,
+                fontWeight: 700, lineHeight: 1.07, color: '#1d1311', marginBottom: 28,
                 letterSpacing: '-0.02em' }}>
               {t('headline1')}<br />
               <span style={{
-                color: '#0a0a0a',
+                color: '#6b0f1a',
                 fontStyle: lang === 'en' ? 'italic' : 'normal',
               }}>
                 {t('headline2')}
@@ -778,7 +778,7 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
       </section>
 
       {/* ── STATS STRIP ── */}
-      <div style={{ background: '#f9fafb', borderTop: '1px solid #f3f4f6', borderBottom: '1px solid #f3f4f6', padding: 'clamp(32px, 5vw, 52px) clamp(16px, 4vw, 24px)' }}>
+      <div style={{ background: '#fbf6ee', borderTop: '1px solid #efe4d4', borderBottom: '1px solid #efe4d4', padding: 'clamp(32px, 5vw, 52px) clamp(16px, 4vw, 24px)' }}>
         <div style={{ maxWidth: 960, margin: '0 auto', display: 'flex', justifyContent: 'space-around', flexWrap: 'wrap', gap: '24px 0' }}>
           {[
             { value: '19',      label: 'Unique Templates' },
@@ -790,8 +790,8 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
               initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.1 }}
               style={{ textAlign: 'center', minWidth: 'min(140px, 45%)', padding: '0 clamp(12px, 2.5vw, 28px)',
-                borderRight: i < 3 ? '1px solid #e5e7eb' : 'none' }}>
-              <div style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(32px, 5vw, 52px)', fontWeight: 700, color: '#0a0a0a',
+                borderRight: i < 3 ? '1px solid #eadfce' : 'none' }}>
+              <div style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(32px, 5vw, 52px)', fontWeight: 700, color: '#1d1311',
                 lineHeight: 1, letterSpacing: '-0.02em', marginBottom: 8 }}>{value}</div>
               <div style={{ fontSize: 'clamp(11px, 1.5vw, 13px)', color: '#6b7280', fontWeight: 500, letterSpacing: '0.03em' }}>{label}</div>
             </motion.div>
@@ -803,7 +803,7 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
       <LazyMount id="templates" minHeight={640}><TemplatesSection onStart={onStart} /></LazyMount>
 
       {/* ── HOW IT WORKS ── */}
-      <section id="how" style={{ background: '#ffffff', padding: 'clamp(64px, 10vw, 108px) clamp(16px, 4vw, 24px)' }}>
+      <section id="how" style={{ background: '#fffdf9', padding: 'clamp(64px, 10vw, 108px) clamp(16px, 4vw, 24px)' }}>
         <div style={{ maxWidth: 1024, margin: '0 auto' }}>
           <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }} transition={{ duration: 0.6 }}
@@ -811,14 +811,14 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
             <p style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase',
               color: '#6b7280', marginBottom: 16 }}>{t('how_label')}</p>
             <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(28px, 4vw, 50px)', fontWeight: 700,
-              lineHeight: 1.12, color: '#0a0a0a', letterSpacing: '-0.02em' }}>
+              lineHeight: 1.12, color: '#1d1311', letterSpacing: '-0.02em' }}>
               {t('how_title').split('\n').map((l, i) => <span key={i}>{l}{i === 0 && <br />}</span>)}
             </h2>
           </motion.div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3" style={{ gap: 'clamp(32px, 4vw, 52px)', position: 'relative' }}>
             <div className="hidden sm:block" style={{ position: 'absolute', top: 44, left: '20%', right: '20%', height: 1,
-              background: 'linear-gradient(to right, transparent, #e5e7eb 25%, #e5e7eb 75%, transparent)',
+              background: 'linear-gradient(to right, transparent, #eadfce 25%, #eadfce 75%, transparent)',
               zIndex: 0 }} />
 
             {HOW_STEPS.map(({ num, titleKey, descKey }, i) => (
@@ -827,13 +827,13 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
                 viewport={{ once: true }} transition={{ duration: 0.6, delay: i * 0.16 }}
                 style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', position: 'relative', zIndex: 1 }}>
                 <div style={{ width: 88, height: 88, borderRadius: 26,
-                  background: '#f9fafb', border: '1px solid #e5e7eb',
+                  background: '#fbf6ee', border: '1px solid #eadfce',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   marginBottom: 32, position: 'relative' }}>
                   <span style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 30, fontWeight: 700,
-                    color: '#0a0a0a', letterSpacing: '-0.02em' }}>{num}</span>
+                    color: '#1d1311', letterSpacing: '-0.02em' }}>{num}</span>
                 </div>
-                <h3 style={{ fontSize: 20, fontWeight: 700, color: '#0a0a0a', marginBottom: 14, letterSpacing: '-0.01em' }}>{t(titleKey)}</h3>
+                <h3 style={{ fontSize: 20, fontWeight: 700, color: '#1d1311', marginBottom: 14, letterSpacing: '-0.01em' }}>{t(titleKey)}</h3>
                 <p style={{ fontSize: 15, color: '#6b7280', lineHeight: 1.78, maxWidth: 220 }}>{t(descKey)}</p>
               </motion.div>
             ))}
@@ -842,7 +842,7 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
       </section>
 
       {/* ── FEATURES ── */}
-      <section id="features" style={{ background: '#f9fafb', padding: 'clamp(64px, 10vw, 108px) clamp(16px, 4vw, 24px)' }}>
+      <section id="features" style={{ background: '#fbf6ee', padding: 'clamp(64px, 10vw, 108px) clamp(16px, 4vw, 24px)' }}>
         <div style={{ maxWidth: 1080, margin: '0 auto' }}>
           <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }} transition={{ duration: 0.6 }}
@@ -850,7 +850,7 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
             <p style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase',
               color: '#6b7280', marginBottom: 16 }}>{t('feat_label')}</p>
             <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(28px, 4vw, 50px)', fontWeight: 700,
-              lineHeight: 1.12, color: '#0a0a0a', letterSpacing: '-0.02em' }}>
+              lineHeight: 1.12, color: '#1d1311', letterSpacing: '-0.02em' }}>
               {t('feat_title').split('\n').map((l, i) => <span key={i}>{l}{i === 0 && <br />}</span>)}
             </h2>
           </motion.div>
@@ -860,18 +860,18 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
               <motion.div key={labelKey}
                 initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }} transition={{ duration: 0.55, delay: i * 0.1 }}
-                style={{ background: '#ffffff', border: '1px solid #f3f4f6',
+                style={{ background: '#fffdf9', border: '1px solid #efe4d4',
                   borderRadius: 24, padding: 'clamp(24px, 4vw, 36px) clamp(20px, 3vw, 32px)', display: 'flex', flexDirection: 'column', gap: 22,
                   cursor: 'default' }}
-                whileHover={{ borderColor: '#e5e7eb', boxShadow: '0 8px 32px rgba(0,0,0,0.06)', y: -4 }}
+                whileHover={{ borderColor: '#eadfce', boxShadow: '0 8px 32px rgba(0,0,0,0.06)', y: -4 }}
                 transition={{ duration: 0.22 }}>
                 <div style={{ width: 52, height: 52, borderRadius: 14,
-                  background: '#f3f4f6', border: '1px solid #e5e7eb',
+                  background: '#f5ecdf', border: '1px solid #eadfce',
                   display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   <Icon style={{ width: 22, height: 22, color: '#374151' }} />
                 </div>
                 <div>
-                  <h3 style={{ fontSize: 17, fontWeight: 700, color: '#0a0a0a', marginBottom: 10, letterSpacing: '-0.01em' }}>{t(labelKey)}</h3>
+                  <h3 style={{ fontSize: 17, fontWeight: 700, color: '#1d1311', marginBottom: 10, letterSpacing: '-0.01em' }}>{t(labelKey)}</h3>
                   <p style={{ fontSize: 14, color: '#6b7280', lineHeight: 1.78 }}>{t(descKey)}</p>
                 </div>
               </motion.div>
@@ -881,7 +881,7 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
       </section>
 
       {/* ── TESTIMONIALS ── */}
-      <section style={{ background: '#ffffff', padding: 'clamp(64px, 10vw, 108px) clamp(16px, 4vw, 24px)' }}>
+      <section style={{ background: '#fffdf9', padding: 'clamp(64px, 10vw, 108px) clamp(16px, 4vw, 24px)' }}>
         <div style={{ maxWidth: 1080, margin: '0 auto' }}>
           <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }} transition={{ duration: 0.6 }}
@@ -889,7 +889,7 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
             <p style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase',
               color: '#6b7280', marginBottom: 16 }}>Loved by families</p>
             <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(28px, 4vw, 50px)', fontWeight: 700,
-              lineHeight: 1.12, color: '#0a0a0a', letterSpacing: '-0.02em' }}>What families are saying</h2>
+              lineHeight: 1.12, color: '#1d1311', letterSpacing: '-0.02em' }}>What families are saying</h2>
           </motion.div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20 }}>
@@ -901,10 +901,10 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
               <motion.div key={name}
                 initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }} transition={{ duration: 0.55, delay: i * 0.12 }}
-                style={{ background: '#ffffff', border: '1px solid #f3f4f6',
+                style={{ background: '#fffdf9', border: '1px solid #efe4d4',
                   borderRadius: 24, padding: 'clamp(20px,4vw,36px) clamp(16px,3vw,30px)', display: 'flex', flexDirection: 'column', gap: 22,
                   position: 'relative', overflow: 'hidden' }}
-                whileHover={{ borderColor: '#e5e7eb', boxShadow: '0 8px 32px rgba(0,0,0,0.06)' }}>
+                whileHover={{ borderColor: '#eadfce', boxShadow: '0 8px 32px rgba(0,0,0,0.06)' }}>
 
                 {/* Decorative quote mark */}
                 <div style={{ position: 'absolute', top: 14, right: 22, fontFamily: "'Playfair Display', Georgia, serif",
@@ -923,12 +923,12 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
                 <p style={{ fontSize: 15, color: '#6b7280', lineHeight: 1.8, flex: 1, position: 'relative', zIndex: 1 }}>"{quote}"</p>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: 14, paddingTop: 16,
-                  borderTop: '1px solid #f3f4f6' }}>
+                  borderTop: '1px solid #efe4d4' }}>
                   <div style={{ width: 44, height: 44, borderRadius: '50%', background: color,
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     fontSize: 14, fontWeight: 700, color: '#fff', flexShrink: 0 }}>{initials}</div>
                   <div>
-                    <p style={{ fontSize: 14, fontWeight: 700, color: '#0a0a0a', marginBottom: 3 }}>{name}</p>
+                    <p style={{ fontSize: 14, fontWeight: 700, color: '#1d1311', marginBottom: 3 }}>{name}</p>
                     <p style={{ fontSize: 12, color: '#6b7280', display: 'flex', alignItems: 'center', gap: 5 }}>
                       <span style={{ width: 5, height: 5, borderRadius: '50%', background: '#16a34a', display: 'inline-block' }} />
                       {location}
@@ -942,17 +942,17 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
       </section>
 
       {/* ── FAQ ── */}
-      <section style={{ background: '#f9fafb', padding: 'clamp(64px, 10vw, 108px) clamp(16px, 4vw, 24px)' }}>
+      <section style={{ background: '#fbf6ee', padding: 'clamp(64px, 10vw, 108px) clamp(16px, 4vw, 24px)' }}>
         <div style={{ maxWidth: 1024, margin: '0 auto', display: 'grid', gap: 'clamp(40px, 6vw, 64px)', gridTemplateColumns: '1fr' }}
           className="md:grid-cols-[1fr_1.3fr]">
 
           <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }} transition={{ duration: 0.6 }}
-            style={{ position: 'sticky', top: 80, alignSelf: 'start', background: '#f9fafb', zIndex: 5, paddingBottom: 16 }}>
+            style={{ position: 'sticky', top: 80, alignSelf: 'start', background: '#fbf6ee', zIndex: 5, paddingBottom: 16 }}>
             <p style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase',
               color: '#6b7280', marginBottom: 16 }}>{t('faq_label')}</p>
             <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(28px, 3.5vw, 44px)', fontWeight: 700,
-              lineHeight: 1.18, color: '#0a0a0a', marginBottom: 18, letterSpacing: '-0.02em' }}>{t('faq_title')}</h2>
+              lineHeight: 1.18, color: '#1d1311', marginBottom: 18, letterSpacing: '-0.02em' }}>{t('faq_title')}</h2>
             <p style={{ color: '#6b7280', lineHeight: 1.8, fontSize: 15, marginBottom: 36 }}>{t('faq_desc')}</p>
             <button onClick={onStart} className="btn-black" style={{ padding: '13px 28px', fontSize: 15 }}>
               {t('cta_create')} <ChevronRight style={{ width: 16, height: 16 }} />
@@ -966,8 +966,8 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
               const isOpen = openFaq === idx
               return (
                 <div key={qk} style={{
-                  border: `1px solid ${isOpen ? '#d1d5db' : '#e5e7eb'}`,
-                  background: isOpen ? '#ffffff' : '#ffffff',
+                  border: `1px solid ${isOpen ? '#d1d5db' : '#eadfce'}`,
+                  background: isOpen ? '#fffdf9' : '#fffdf9',
                   borderRadius: 16, overflow: 'hidden', transition: 'border-color 0.2s, background 0.2s',
                 }}>
                   <button onClick={() => setOpenFaq(isOpen ? null : idx)}
@@ -975,15 +975,15 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
                       justifyContent: 'space-between', gap: 14, background: 'none', border: 'none',
                       cursor: 'pointer', textAlign: 'left' }}>
                     <span style={{ fontSize: 15, fontWeight: 600, lineHeight: 1.45,
-                      color: '#0a0a0a', transition: 'color 0.2s' }}>{t(qk)}</span>
+                      color: '#1d1311', transition: 'color 0.2s' }}>{t(qk)}</span>
                     <motion.div animate={{ rotate: isOpen ? 45 : 0 }} transition={{ duration: 0.22 }}
                       style={{ width: 28, height: 28, borderRadius: 9, flexShrink: 0,
-                        background: isOpen ? '#0a0a0a' : '#f3f4f6',
+                        background: isOpen ? '#6b0f1a' : '#f5ecdf',
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                         transition: 'background 0.2s' }}>
                       <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                        <line x1="6" y1="2" x2="6" y2="10" stroke={isOpen ? '#ffffff' : '#6b7280'} strokeWidth="1.5" strokeLinecap="round"/>
-                        <line x1="2" y1="6" x2="10" y2="6" stroke={isOpen ? '#ffffff' : '#6b7280'} strokeWidth="1.5" strokeLinecap="round"/>
+                        <line x1="6" y1="2" x2="6" y2="10" stroke={isOpen ? '#fffdf9' : '#6b7280'} strokeWidth="1.5" strokeLinecap="round"/>
+                        <line x1="2" y1="6" x2="10" y2="6" stroke={isOpen ? '#fffdf9' : '#6b7280'} strokeWidth="1.5" strokeLinecap="round"/>
                       </svg>
                     </motion.div>
                   </button>
@@ -1009,7 +1009,7 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
       </section>
 
       {/* ── BLOG GUIDES ── */}
-      <section style={{ background: '#f9fafb', padding: 'clamp(64px, 10vw, 112px) clamp(16px, 4vw, 24px)',
+      <section style={{ background: '#fbf6ee', padding: 'clamp(64px, 10vw, 112px) clamp(16px, 4vw, 24px)',
         borderTop: '1px solid rgba(0,0,0,0.06)' }}>
         <div style={{ maxWidth: 1080, margin: '0 auto' }}>
           <motion.div initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }}
@@ -1018,7 +1018,7 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
             <p style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase',
               color: '#6b7280', marginBottom: 14 }}>Guides & Tips</p>
             <h2 className="leading-tight" style={{ fontFamily: "'Playfair Display', Georgia, serif",
-              fontSize: 'clamp(28px, 4.5vw, 44px)', fontWeight: 700, color: '#0a0a0a',
+              fontSize: 'clamp(28px, 4.5vw, 44px)', fontWeight: 700, color: '#1d1311',
               letterSpacing: '-0.02em', marginBottom: 14 }}>
               From our guides
             </h2>
@@ -1046,7 +1046,7 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
                 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.07 }}
                 style={{ display: 'block', padding: '24px', borderRadius: 16, textDecoration: 'none',
-                  background: '#ffffff', border: '1.5px solid rgba(0,0,0,0.07)',
+                  background: '#fffdf9', border: '1.5px solid rgba(0,0,0,0.07)',
                   boxShadow: '0 1px 4px rgba(0,0,0,0.04)',
                   transition: 'border-color 0.2s, box-shadow 0.2s, transform 0.2s' }}
                 onMouseEnter={e => {
@@ -1069,7 +1069,7 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
                 </p>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <span style={{ fontSize: 12, color: '#6b7280' }}>{time} · {date}</span>
-                  <span style={{ fontSize: 13, fontWeight: 600, color: '#0a0a0a' }}>Read →</span>
+                  <span style={{ fontSize: 13, fontWeight: 600, color: '#1d1311' }}>Read →</span>
                 </div>
               </motion.a>
             ))}
@@ -1078,7 +1078,7 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
       </section>
 
       {/* ── FINAL CTA ── */}
-      <section style={{ background: '#ffffff', borderTop: '1px solid rgba(0,0,0,0.07)', padding: 'clamp(72px, 12vw, 128px) clamp(16px, 4vw, 24px)', position: 'relative', overflow: 'hidden' }}>
+      <section style={{ background: '#fffdf9', borderTop: '1px solid rgba(0,0,0,0.07)', padding: 'clamp(72px, 12vw, 128px) clamp(16px, 4vw, 24px)', position: 'relative', overflow: 'hidden' }}>
 
         <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }} transition={{ duration: 0.8 }}
@@ -1088,7 +1088,7 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
             color: '#6b7280', marginBottom: 24 }}>Start for free</p>
 
           <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(36px, 5.5vw, 68px)', fontWeight: 700,
-            lineHeight: 1.08, color: '#0a0a0a', marginBottom: 26, letterSpacing: '-0.025em' }}>
+            lineHeight: 1.08, color: '#1d1311', marginBottom: 26, letterSpacing: '-0.025em' }}>
             {t('cta_title1')}<br />
             <span style={{ fontStyle: lang === 'en' ? 'italic' : 'normal' }}>
               {t('cta_title2')}
@@ -1102,17 +1102,17 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
 
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 28 }}>
             <button onClick={onStart} style={{ fontSize: 'clamp(13px, 2vw, 16px)', padding: 'clamp(12px, 2vw, 14px) clamp(24px, 4vw, 40px)', borderRadius: 100, fontWeight: 600,
-              background: '#0a0a0a', color: '#ffffff', border: '1.5px solid #0a0a0a', cursor: 'pointer',
+              background: '#6b0f1a', color: '#fffdf9', border: '1.5px solid #6b0f1a', cursor: 'pointer',
               display: 'inline-flex', alignItems: 'center', gap: 8, transition: 'all 0.2s' }}
               onMouseEnter={e => { e.currentTarget.style.background = '#222222'; e.currentTarget.style.borderColor = '#222222' }}
-              onMouseLeave={e => { e.currentTarget.style.background = '#0a0a0a'; e.currentTarget.style.borderColor = '#0a0a0a' }}>
+              onMouseLeave={e => { e.currentTarget.style.background = '#1d1311'; e.currentTarget.style.borderColor = '#1d1311' }}>
               {t('cta_btn')} <ChevronRight style={{ width: 18, height: 18 }} />
             </button>
             <a href="#templates" style={{ fontSize: 'clamp(13px, 2vw, 16px)', padding: 'clamp(12px, 2vw, 14px) clamp(20px, 3.5vw, 32px)', borderRadius: 100, fontWeight: 600,
               background: 'transparent', color: '#374151', border: '1.5px solid rgba(0,0,0,0.15)',
               cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 8, transition: 'all 0.2s',
               textDecoration: 'none' }}
-              onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(0,0,0,0.3)'; e.currentTarget.style.color = '#0a0a0a' }}
+              onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(0,0,0,0.3)'; e.currentTarget.style.color = '#1d1311' }}
               onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(0,0,0,0.15)'; e.currentTarget.style.color = '#374151' }}>
               {t('cta_explore')}
             </a>
@@ -1125,18 +1125,18 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
       </section>
 
       {/* ── FOOTER ── */}
-      <footer style={{ background: '#f3f4f6', padding: 'clamp(32px, 5vw, 48px) clamp(16px, 4vw, 24px)', borderTop: '1px solid rgba(0,0,0,0.07)' }}>
+      <footer style={{ background: '#f5ecdf', padding: 'clamp(32px, 5vw, 48px) clamp(16px, 4vw, 24px)', borderTop: '1px solid rgba(0,0,0,0.07)' }}>
         <div style={{ maxWidth: 1080, margin: '0 auto' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center',
             justifyContent: 'space-between', gap: 24, marginBottom: 32, paddingBottom: 32,
             borderBottom: '1px solid rgba(0,0,0,0.07)' }}>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <div style={{ width: 28, height: 28, borderRadius: 6, background: '#0a0a0a',
+              <div style={{ width: 28, height: 28, borderRadius: 6, background: '#6b0f1a',
                 display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <span style={{ fontFamily: 'Georgia, serif', fontSize: 15, fontWeight: 700, color: '#ffffff', lineHeight: 1 }}>B</span>
+                <span style={{ fontFamily: 'Georgia, serif', fontSize: 15, fontWeight: 700, color: '#e9d49a', lineHeight: 1 }}>B</span>
               </div>
-              <span style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#0a0a0a', fontWeight: 700, fontSize: 18 }}>Bandhan</span>
+              <span style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#1d1311', fontWeight: 700, fontSize: 18 }}>Bandhan</span>
             </div>
 
             <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap' }}>
@@ -1144,7 +1144,7 @@ export default function LandingPageLight({ onStart, onContinue, savedName }) {
                 <a key={href} href={href}
                   style={{ fontSize: 13, fontWeight: 500, textDecoration: 'none', transition: 'color 0.2s',
                     color: '#6b7280' }}
-                  onMouseEnter={e => { e.currentTarget.style.color = '#0a0a0a' }}
+                  onMouseEnter={e => { e.currentTarget.style.color = '#1d1311' }}
                   onMouseLeave={e => { e.currentTarget.style.color = '#6b7280' }}>
                   {label}
                 </a>

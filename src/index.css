@@ -99,12 +99,12 @@ body {
 
 /* ── Light theme builder overrides ── */
 [data-theme="light"] .step-dot.active {
-  background: #0a0a0a;
+  background: #6b0f1a;
   color: #ffffff;
   box-shadow: none;
 }
 [data-theme="light"] .step-dot.done {
-  background: #374151;
+  background: #a8842a;
   color: #ffffff;
 }
 [data-theme="light"] .step-dot.pending {
@@ -114,24 +114,24 @@ body {
 
 [data-theme="light"] .form-input {
   background: #ffffff;
-  border-color: #d1d5db;
-  color: #0a0a0a;
+  border-color: #ddcdb6;
+  color: #1d1311;
 }
 [data-theme="light"] .form-input::placeholder { color: #9ca3af; }
 [data-theme="light"] .form-input:focus {
-  border-color: #6b7280;
+  border-color: #c9a035;
   background: #ffffff;
-  box-shadow: 0 0 0 3px rgba(0,0,0,0.06);
+  box-shadow: 0 0 0 3px rgba(201,160,53,0.18);
 }
 [data-theme="light"] .form-label { color: #374151; }
 [data-theme="light"] .form-select {
   background: #ffffff;
-  border-color: #d1d5db;
-  color: #0a0a0a;
+  border-color: #ddcdb6;
+  color: #1d1311;
 }
 [data-theme="light"] .form-select:focus {
-  border-color: #6b7280;
-  box-shadow: 0 0 0 3px rgba(0,0,0,0.06);
+  border-color: #c9a035;
+  box-shadow: 0 0 0 3px rgba(201,160,53,0.18);
 }
 [data-theme="light"] .form-select option {
   background: #ffffff;
@@ -218,17 +218,17 @@ body {
 /* Light theme primary CTA — black fill, white text */
 .btn-black {
   @apply inline-flex items-center gap-2 font-semibold transition-all duration-200;
-  background: #0a0a0a;
-  border: 1.5px solid #0a0a0a;
+  background: #6b0f1a;
+  border: 1.5px solid #6b0f1a;
   border-radius: 12px;
   color: #ffffff;
   cursor: pointer;
 }
 .btn-black:hover {
-  background: #222222;
-  border-color: #222222;
+  background: #8a1c2a;
+  border-color: #8a1c2a;
   transform: translateY(-1px);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+  box-shadow: 0 6px 18px rgba(107,15,26,0.28);
 }
 .btn-black:active { transform: translateY(0); }
 

@@ -1901,16 +1901,16 @@ export default function BuilderPage({ formData, updateForm, onBack, onLeaveEarly
                 <button onClick={() => setShowDesignModal(true)}
                   style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '6px 14px', borderRadius: 100,
                     fontSize: 11, fontWeight: 700, letterSpacing: '0.03em', cursor: 'pointer',
-                    background: theme === 'light' ? '#0a0a0a' : T.stepIdleBg,
+                    background: theme === 'light' ? '#6b0f1a' : T.stepIdleBg,
                     color: theme === 'light' ? '#ffffff' : T.stepIdleText,
-                    border: theme === 'light' ? '1px solid #0a0a0a' : `1px solid ${T.stepIdleBorder}`,
+                    border: theme === 'light' ? '1px solid #6b0f1a' : `1px solid ${T.stepIdleBorder}`,
                     transition: 'all 0.2s' }}
                   onMouseEnter={e => {
                     if (theme === 'light') { e.currentTarget.style.background = '#333'; e.currentTarget.style.borderColor = '#333'; }
                     else { e.currentTarget.style.background = T.stepActiveBg; e.currentTarget.style.borderColor = T.stepActiveBorder; e.currentTarget.style.color = T.stepActiveText; }
                   }}
                   onMouseLeave={e => {
-                    if (theme === 'light') { e.currentTarget.style.background = '#0a0a0a'; e.currentTarget.style.borderColor = '#0a0a0a'; }
+                    if (theme === 'light') { e.currentTarget.style.background = '#6b0f1a'; e.currentTarget.style.borderColor = '#6b0f1a'; }
                     else { e.currentTarget.style.background = T.stepIdleBg; e.currentTarget.style.borderColor = T.stepIdleBorder; e.currentTarget.style.color = T.stepIdleText; }
                   }}>
                   <LayoutTemplate style={{ width: 12, height: 12 }} />
@@ -1920,12 +1920,12 @@ export default function BuilderPage({ formData, updateForm, onBack, onLeaveEarly
                   style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '6px 14px', borderRadius: 100,
                     fontSize: 11, fontWeight: 700, letterSpacing: '0.03em',
                     cursor: downloading ? 'default' : 'pointer',
-                    background: theme === 'light' ? '#0a0a0a' : 'rgba(34,197,94,0.08)',
+                    background: theme === 'light' ? '#6b0f1a' : 'rgba(34,197,94,0.08)',
                     color: theme === 'light' ? '#ffffff' : '#22c55e',
-                    border: theme === 'light' ? '1px solid #0a0a0a' : '1px solid rgba(34,197,94,0.2)',
+                    border: theme === 'light' ? '1px solid #6b0f1a' : '1px solid rgba(34,197,94,0.2)',
                     transition: 'all 0.2s', opacity: downloading ? 0.5 : 1 }}
                   onMouseEnter={e => { if (!downloading) e.currentTarget.style.background = theme === 'light' ? '#333' : 'rgba(34,197,94,0.15)'; }}
-                  onMouseLeave={e => { e.currentTarget.style.background = theme === 'light' ? '#0a0a0a' : 'rgba(34,197,94,0.08)'; }}>
+                  onMouseLeave={e => { e.currentTarget.style.background = theme === 'light' ? '#6b0f1a' : 'rgba(34,197,94,0.08)'; }}>
                   <Download style={{ width: 12, height: 12 }} />
                   {downloading ? 'Saving…' : 'Download'}
                 </button>
