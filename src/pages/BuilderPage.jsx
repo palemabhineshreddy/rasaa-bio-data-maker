@@ -1257,8 +1257,11 @@ function TryAnotherDesign({ formData, updateForm, onPicked, onOpenAll }) {
           <button key={style.id} type="button"
             onClick={() => { track.templateSelected(style.id, style.name); updateForm({ template: style.id }); onPicked() }}
             style={{ flexShrink: 0, padding: 0, background: 'none', border: 'none', cursor: 'pointer', textAlign: 'center' }}>
-            <div style={{ borderRadius: 10, overflow: 'hidden', border: `1px solid ${T.borderStrong}` }}>
-              <TemplateMiniPreview formData={{ ...applyEnabledSections(formData), template: style.id }} containerW={96} visibleH={124} />
+            {/* Full sample biodata shows the design; the user's own (often short) draft only showed its colour */}
+            <div style={{ borderRadius: 10, overflow: 'hidden', border: `1px solid ${T.borderStrong}`, width: 96, height: 136, background: T.photoBg }}>
+              <LazyMount minHeight={136} rootMargin="100px">
+                <LivePreview containerW={96} visibleH={136} shadow={false} template={style.id} />
+              </LazyMount>
             </div>
             <span style={{ display: 'block', fontSize: 11.5, color: T.textMuted, marginTop: 5 }}>{style.name}</span>
           </button>
