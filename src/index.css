@@ -108,8 +108,8 @@ body {
   color: #ffffff;
 }
 [data-theme="light"] .step-dot.pending {
-  background: rgba(0,0,0,0.06);
-  color: rgba(0,0,0,0.3);
+  background: rgba(74,40,25,0.06);
+  color: rgba(74,40,25,0.3);
 }
 
 [data-theme="light"] .form-input {
@@ -117,13 +117,13 @@ body {
   border-color: #ddcdb6;
   color: #1d1311;
 }
-[data-theme="light"] .form-input::placeholder { color: #9ca3af; }
+[data-theme="light"] .form-input::placeholder { color: #a39488; }
 [data-theme="light"] .form-input:focus {
   border-color: #c9a035;
   background: #ffffff;
   box-shadow: 0 0 0 3px rgba(201,160,53,0.18);
 }
-[data-theme="light"] .form-label { color: #374151; }
+[data-theme="light"] .form-label { color: #4a3d36; }
 [data-theme="light"] .form-select {
   background: #ffffff;
   border-color: #ddcdb6;

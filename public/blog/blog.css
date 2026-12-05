@@ -9,26 +9,27 @@
 
 /* ── Theme tokens (Light default) ── */
 :root {
-  --bg:            #ffffff;
-  --bg-soft:       #f9fafb;
-  --bg-card:       #f3f4f6;
-  --text:          #111827;
-  --text-body:     #1f2937;
-  --text-muted:    #6b7280;
-  --text-faint:    #9ca3af;
-  --border:        #e5e7eb;
-  --border-strong: #d1d5db;
-  --link:          #4338ca;
-  --link-hover:    #312e81;
-  --tag-bg:        #f3f4f6;
-  --tag-text:      #374151;
-  --quote-border:  #d1d5db;
-  --quote-bg:      #f9fafb;
-  --toc-bg:        #f9fafb;
-  --header-bg:     rgba(255,255,255,0.96);
-  --shadow-sm:     0 1px 3px rgba(0,0,0,0.07);
-  --shadow-md:     0 4px 20px rgba(0,0,0,0.08);
-  --cta-bg:        #0a0a0a;
+  --bg:            #fffdf9;
+  --bg-soft:       #fbf6ee;
+  --bg-card:       #f5ecdf;
+  --text:          #1d1311;
+  --text-body:     #2a1f1b;
+  --text-muted:    #7a6a5f;
+  --text-faint:    #a39488;
+  --border:        #eadfce;
+  --border-strong: #ddcdb6;
+  --link:          #6b0f1a;
+  --link-hover:    #8a1c2a;
+  --tag-bg:        #f5ecdf;
+  --tag-text:      #4a3d36;
+  --quote-border:  #c9a035;
+  --quote-bg:      #fbf6ee;
+  --toc-bg:        #fbf6ee;
+  --header-bg:     rgba(251,246,238,0.96);
+  --shadow-sm:     0 1px 3px rgba(74,40,25,0.07);
+  --shadow-md:     0 4px 20px rgba(74,40,25,0.08);
+  --cta-bg:        #6b0f1a;
+  --logo-text:     #e9d49a;
   --cta-text:      #ffffff;
 }
 
@@ -43,11 +44,11 @@ html[data-theme="dark"] {
   --text-faint:    #6b7280;
   --border:        #2d2d3a;
   --border-strong: #3d3d4e;
-  --link:          #818cf8;
-  --link-hover:    #a5b4fc;
+  --link:          #F0B820;
+  --link-hover:    #f5cd5a;
   --tag-bg:        #1c1c24;
   --tag-text:      #d1d5db;
-  --quote-border:  #4338ca;
+  --quote-border:  #C8960C;
   --quote-bg:      #141418;
   --toc-bg:        #141418;
   --header-bg:     rgba(12,12,16,0.96);
@@ -55,6 +56,7 @@ html[data-theme="dark"] {
   --shadow-md:     0 4px 20px rgba(0,0,0,0.5);
   --cta-bg:        #C8960C;
   --cta-text:      #1a0800;
+  --logo-text:     #1a0800;
 }
 
 html { scroll-behavior: smooth; }
@@ -109,7 +111,7 @@ body {
   font-family: Georgia, serif;
   font-size: 14px;
   font-weight: 700;
-  color: var(--cta-text);
+  color: var(--logo-text);
   line-height: 1;
 }
 .site-logo__name {

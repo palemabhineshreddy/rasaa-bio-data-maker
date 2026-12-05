@@ -663,8 +663,8 @@ function TemplateCard({ style, isSelected, formData, onSelect }) {
     >
       <div style={{
         height: 252, borderRadius: 16, overflow: 'hidden', position: 'relative',
-        border: isSelected ? '2px solid rgba(237,137,54,0.8)' : `1.5px solid ${T.border}`,
-        boxShadow: isSelected ? '0 0 0 3px rgba(237,137,54,0.18), 0 12px 32px rgba(0,0,0,0.25)' : '0 4px 16px rgba(0,0,0,0.12)',
+        border: isSelected ? `2px solid ${T.selectBorder}` : `1.5px solid ${T.border}`,
+        boxShadow: isSelected ? `0 0 0 3px ${T.selectGlow}, 0 12px 32px rgba(0,0,0,0.25)` : '0 4px 16px rgba(0,0,0,0.12)',
         transition: 'border 0.2s, box-shadow 0.2s',
       }}>
         {style.live ? (
@@ -676,7 +676,7 @@ function TemplateCard({ style, isSelected, formData, onSelect }) {
           </div>
         )}
         {isSelected && (
-          <div style={{ position: 'absolute', top: 10, right: 10, width: 24, height: 24, borderRadius: '50%', background: 'rgba(237,137,54,0.9)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 8px rgba(237,137,54,0.4)' }}>
+          <div style={{ position: 'absolute', top: 10, right: 10, width: 24, height: 24, borderRadius: '50%', background: T.selectBadge, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 8px rgba(237,137,54,0.4)' }}>
             <Check size={13} color="#fff" />
           </div>
         )}
@@ -795,7 +795,7 @@ function Step5({ formData, updateForm, onOpenTemplatePicker }) {
             <div
               onClick={() => fileRef.current?.click()}
               style={{ width: 112, height: 112, borderRadius: 16, border: `2px dashed ${T.photoBorder}`, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', background: T.photoBg, overflow: 'hidden', transition: 'border-color 0.2s' }}
-              onMouseEnter={e => e.currentTarget.style.borderColor = 'rgba(237,137,54,0.5)'}
+              onMouseEnter={e => e.currentTarget.style.borderColor = T.photoHoverBorder}
               onMouseLeave={e => e.currentTarget.style.borderColor = T.photoBorder}
             >
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, color: T.photoText }}>
@@ -1034,13 +1034,13 @@ function BuilderTemplateModal({ s, formData, onClose, onSelect }) {
               <div key={st.id} onClick={() => setCurrent(st)}
                 style={{ flexShrink: 0, cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
                 <div style={{ borderRadius: 8, overflow: 'hidden',
-                  border: `2px solid ${current.id === st.id ? 'rgba(237,137,54,0.75)' : T.border}`,
-                  boxShadow: current.id === st.id ? '0 0 10px rgba(237,137,54,0.3)' : 'none',
+                  border: `2px solid ${current.id === st.id ? T.selectBorder : T.border}`,
+                  boxShadow: current.id === st.id ? `0 0 10px ${T.selectGlow}` : 'none',
                   transition: 'border-color 0.18s, box-shadow 0.18s' }}>
                   <LivePreview containerW={64} visibleH={90} shadow={false} template={st.id} />
                 </div>
                 <span style={{ fontSize: 10, fontWeight: current.id === st.id ? 700 : 400,
-                  color: current.id === st.id ? '#ed8936' : T.textFaint,
+                  color: current.id === st.id ? T.selectText : T.textFaint,
                   whiteSpace: 'nowrap', transition: 'color 0.18s' }}>
                   {st.name}
                 </span>
