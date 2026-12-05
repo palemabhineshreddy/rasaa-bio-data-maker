@@ -27,13 +27,17 @@ const EVENTS = { builder_started: 'builders', preview_viewed: 'previews', pdf_do
   pdf_download_failed: 'failed_downloads', feedback_submitted: 'feedback', photo_uploaded: 'photos', template_selected: 'template_changes',
   whatsapp_shared: 'whatsapp_shares' }
 
-const [base, devices, sources, events, mobileEv, steps] = await Promise.all([
+// Visitors per product. Every page tags itself with a GA4 content group (home, biodata, later invites,
+// matchmaking) since 2026-12-05; earlier visits have none and were all the biodata app.
+const PRODUCTS = ['home', 'biodata', 'invites', 'matchmaking']
+const [base, devices, sources, events, mobileEv, steps, products] = await Promise.all([
   run(['date'], ['totalUsers', 'newUsers', 'sessions', 'engagementRate']),
   run(['date', 'deviceCategory'], ['totalUsers']),
   run(['date', 'sessionSource'], ['totalUsers']),
   run(['date', 'eventName'], ['totalUsers'], evFilter(Object.keys(EVENTS))),
   run(['date', 'deviceCategory', 'eventName'], ['totalUsers'], evFilter(['builder_started', 'pdf_downloaded'])),
   run(['date', 'customEvent:step_number', 'eventName'], ['totalUsers'], evFilter(['step_viewed', 'step_completed'])),
+  run(['date', 'contentGroup'], ['totalUsers']),
 ])
 
 const days = new Map()
@@ -41,7 +45,7 @@ const row = d => {
   if (!days.has(d)) days.set(d, { date: d, visitors: 0, new_visitors: 0, sessions: 0, engaged_pct: null, mobile_visitors: 0,
     from_chatgpt: 0, from_google: 0, from_direct: 0, from_other: 0, google_clicks: 0, google_views: 0, google_position: null,
     builders: 0, step1_seen: 0, step1_done: 0, previews: 0, downloads: 0, mobile_builders: 0, mobile_downloads: 0,
-    left_builder: 0, failed_downloads: 0, feedback: 0, photos: 0, template_changes: 0, whatsapp_shares: 0 })
+    left_builder: 0, ...Object.fromEntries(PRODUCTS.map(p => [`visitors_${p}`, 0])), failed_downloads: 0, feedback: 0, photos: 0, template_changes: 0, whatsapp_shares: 0 })
   return days.get(d)
 }
 for (const [d, u, n, s, e] of base) Object.assign(row(iso(d)), { visitors: u, new_visitors: n, sessions: s, engaged_pct: Math.round(e * 1000) / 10 })
@@ -55,6 +59,10 @@ for (const [d, src, u] of sources) {
 }
 for (const [d, ev, u] of events) row(iso(d))[EVENTS[ev]] = u
 for (const [d, dev, ev, u] of mobileEv) if (dev === 'mobile') row(iso(d))[ev === 'builder_started' ? 'mobile_builders' : 'mobile_downloads'] += u
+for (const [d, group, u] of products) {
+  const p = PRODUCTS.includes(group) ? group : (!group || group === '(not set)') ? 'biodata' : null
+  if (p) row(iso(d))[`visitors_${p}`] += u
+}
 for (const [d, step, ev, u] of steps) if (step === '1') row(iso(d))[ev === 'step_viewed' ? 'step1_seen' : 'step1_done'] += u
 
 // Search Console (ADC token; runs ~3 days behind). bandhan.app 301s to theweddinglabs.com since 2026-12-05,
@@ -86,7 +94,7 @@ const meta = [
   { label: 'Source', value: `Google Analytics 4 property ${PROPERTY} (users per day per event) and Google Search Console ${scUsed.join(' + ') || '(not available)'}` },
   { label: 'Range', value: `${START} to ${END}` },
   { label: 'Pulled', value: new Date().toISOString().slice(0, 10) },
-  { label: 'Notes', value: 'Builder step events start mid-October 2026. 20–21 Nov 2026 include local test traffic. Search Console runs ~3 days behind.' },
+  { label: 'Notes', value: 'Builder step events start mid-October 2026. 20–21 Nov 2026 include local test traffic. Search Console runs ~3 days behind. visitors_<product>: people who opened that product (one person can count in several); before 2026-12-05 all visits count as biodata.' },
 ]
 writeFileSync(OUT, JSON.stringify({ rows, meta }))
 console.log(`${rows.length} days → ${OUT}`)

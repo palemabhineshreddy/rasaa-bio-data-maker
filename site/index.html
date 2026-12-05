@@ -26,6 +26,8 @@
       ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-9DPTT7QLT6';
       document.head.appendChild(ga);
       gtag('js', new Date());
+      // Content group = product (see index.html of the app)
+      gtag('set', { content_group: 'home' });
       gtag('config', 'G-9DPTT7QLT6');
     }
   </script>
