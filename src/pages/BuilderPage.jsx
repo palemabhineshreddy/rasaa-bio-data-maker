@@ -678,7 +678,7 @@ function PhotoPanel({ photo, onAdjust, onReplace, onRemove }) {
     <div className="flex items-start gap-5">
       <button onClick={onAdjust} aria-label={t('photo_adjust')}
         style={{ width: 120, height: 150, borderRadius: 12, overflow: 'hidden', border: `1px solid ${T.borderStrong}`, padding: 0, cursor: 'pointer', flexShrink: 0 }}>
-        <img src={photo} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+        <img src={photo} alt="Your biodata photo" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
       </button>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12, paddingTop: 4 }}>
         <p style={{ fontSize: 14, color: T.textMuted }}>{t('photo_uploaded')}</p>
