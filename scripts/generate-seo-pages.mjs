@@ -77,12 +77,20 @@ for (const p of ALL_PAGES) {
   writeFileSync(new URL('index.html', dir), html)
 }
 
-// Homepage: add the same links to its crawler section (the last </main> in the shell)
+// Homepage: add the same links to its crawler section (the last </main> in the shell), and a real
+// <h1> + intro inside #root (React replaces it on load). Bing flagged "H1 tag missing": the crawler
+// section sits in <noscript>, which Bing's renderer ignores.
 const rootPath = new URL('index.html', DIST)
-const rootHtml = readFileSync(rootPath, 'utf8')
+let rootHtml = readFileSync(rootPath, 'utf8')
 const lastMain = rootHtml.lastIndexOf('</main>')
 if (lastMain === -1) throw new Error('generate-seo-pages: crawler </main> not found in index.html')
-writeFileSync(rootPath, rootHtml.slice(0, lastMain) + linksHtml() + '\n' + rootHtml.slice(lastMain))
+rootHtml = rootHtml.slice(0, lastMain) + linksHtml() + '\n' + rootHtml.slice(lastMain)
+rootHtml = sub(rootHtml, /<div id="root"><\/div>/, `<div id="root"><main style="max-width:760px;margin:0 auto;padding:32px 16px;font-family:system-ui,sans-serif;line-height:1.6">
+<h1>Bandhan: Free Indian Marriage Biodata Maker</h1>
+<p>Create a beautiful marriage biodata PDF in minutes. Free, no sign-up, 100% private: your details never leave your device. 19 designs for Hindu, Muslim, Sikh, Christian, Jain and Buddhist families, in 9 Indian languages.</p>
+<p><a href="${BASE}">Create your biodata free</a></p>
+</main></div>`, 'homepage root div')
+writeFileSync(rootPath, rootHtml)
 
 // Sitemap
 const sitemapPath = new URL('sitemap.xml', DIST)
